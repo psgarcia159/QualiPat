@@ -1,0 +1,319 @@
+[Root]
+Most Recent Package=QualiPat 070404
+
+
+[Package|QualiPat 070404|Root]
+SubWizProgID=PDWizard.SetupPkgSubWiz
+BuildFolder=X:\QualiPat\Fontes\Package2
+
+[Package|QualiPat 070404|Configure DAO ISAMs]
+Applicable=No
+
+[Package|QualiPat 070404|Configure DAO ODBC]
+JetWorkspace=
+ODBCDirect=
+
+[Package|QualiPat 070404|Files Found]
+
+[Package|QualiPat 070404|Files Released]
+
+[Package|QualiPat 070404|Missing Dependency Information]
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dapp.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crtslv.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crxf_pdf.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crxf_rtf.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\ExportModeller.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dvim.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2ddisk.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dmapi.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dnotes.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dpost.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fcr.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fdif.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fhtml.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fodbc.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fwordw.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2frec.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fsepv.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2ftext.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fwks.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fxml.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fxls.dll=
+D:\WINDOWS\system32\Crpaig80.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\Crxlat32.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\mfc42.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\sscsdk80.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\MSVCRT.DLL=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\P2smon.dll=
+
+[Package|QualiPat 070404|Out-of-Date Dependency Information]
+D:\WINDOWS\system32\tdbgpp7.dll=
+D:\WINDOWS\system32\tdbg7.ocx=
+
+[Package|QualiPat 070404|Files Added]
+x:\qualipat\fontes\relatorios\relhistoricopatrimonio.rpt=
+x:\qualipat\fontes\relatorios\reldepreciacaocategoria.rpt=
+x:\qualipat\fontes\relatorios\reldepreciacaopatrimonio.rpt=
+x:\qualipat\fontes\relatorios\relhistoricomovimentacao.rpt=
+x:\qualipat\fontes\relatorios\relrelacaodepatrimonioscat.rpt=
+x:\qualipat\fontes\relatorios\relmanutencaoporstatus.rpt=
+x:\qualipat\fontes\relatorios\relplanomanutencaopreventiva.rpt=
+x:\qualipat\fontes\relatorios\relrelacaodepatrimonios.rpt=
+x:\qualipat\fontes\qualiadmfin.ini=
+x:\qualipat\fontes\imagemfundo640.jpg=
+x:\qualipat\fontes\imagemfundo800.jpg=
+x:\qualipat\fontes\imagemfundo1024.jpg=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2dapp.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\crtslv.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\crxf_pdf.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\crxf_rtf.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\exportmodeller.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2dvim.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2ddisk.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2dmapi.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2dnotes.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2dpost.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2frdef.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fcr.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fdif.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fhtml.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fodbc.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fwordw.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2frec.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fsepv.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2ftext.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fwks.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fxml.dll=
+z:\sistemas\instalacoes\sistema administrativo financeiro\dlls exportacao relatorio\u2fxls.dll=
+d:\windows\system32\crpaig80.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\Crxlat32.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\mfc42.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\sscsdk80.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\pg32conv.dll=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\MSVCRT.DLL=
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\P2smon.dll=
+
+[Package|QualiPat 070404|Files Removed]
+d:\windows\system32\crpe32.dll=
+
+[Package|QualiPat 070404|Files In Project]
+X:\QualiPat\Fontes\QualiPat.exe=Yes
+D:\WINDOWS\system32\msvbvm60.dll=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEAUT32.DLL=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEPRO32.DLL=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\ASYCFILT.DLL=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\STDOLE2.TLB=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=Yes
+D:\WINDOWS\system32\HP32V301.DLL=Yes
+D:\WINDOWS\system32\XARRAY32.OCX=Yes
+D:\Arquivos de programas\Arquivos comuns\System\ado\msado25.tlb=Yes
+D:\WINDOWS\system32\crviewer.dll=Yes
+D:\WINDOWS\system32\craxdrt.dll=Yes
+D:\WINDOWS\system32\craxddrt.dll=Yes
+D:\WINDOWS\system32\MSBIND.DLL=Yes
+D:\WINDOWS\system32\MSSTDFMT.DLL=Yes
+D:\WINDOWS\system32\TABCTL32.OCX=Yes
+D:\WINDOWS\system32\DBLIST32.OCX=Yes
+D:\WINDOWS\system32\comdlg32.ocx=Yes
+D:\WINDOWS\system32\COMCTL32.OCX=Yes
+D:\WINDOWS\system32\MSMASK32.OCX=Yes
+D:\WINDOWS\system32\tdbg7.ocx=Yes
+D:\WINDOWS\system32\tdbgpp7.dll=Yes
+D:\WINDOWS\system32\THREED32.OCX=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MFC40.DLL=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MSVCRT40.DLL=Yes
+D:\WINDOWS\system32\SYSINFO.OCX=Yes
+D:\WINDOWS\system32\MSCOMCT2.OCX=Yes
+D:\WINDOWS\system32\MSADODC.OCX=Yes
+D:\WINDOWS\system32\MSDATLST.OCX=Yes
+D:\WINDOWS\system32\todg7.ocx=Yes
+D:\WINDOWS\system32\todgub7.dll=Yes
+D:\WINDOWS\system32\MSDATGRD.OCX=Yes
+D:\WINDOWS\system32\COMCT232.OCX=Yes
+D:\WINDOWS\system32\DBImage.ocx=Yes
+D:\WINDOWS\system32\RICHTX32.OCX=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\RICHED32.DLL=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=Yes
+D:\WINDOWS\system32\VB6STKIT.DLL=Yes
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=Yes
+X:\QualiPat\Fontes\Relatorios\RelHistoricoPatrimonio.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelDepreciacaoCategoria.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelDepreciacaoPatrimonio.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelHistoricoMovimentacao.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelRelacaoDePatrimoniosCat.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelManutencaoPorStatus.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelPlanoManutencaoPreventiva.rpt=Yes
+X:\QualiPat\Fontes\Relatorios\RelRelacaoDePatrimonios.rpt=Yes
+X:\QualiPat\Fontes\QualiAdmFin.ini=Yes
+X:\QualiPat\Fontes\ImagemFundo640.jpg=Yes
+X:\QualiPat\Fontes\ImagemFundo800.jpg=Yes
+X:\QualiPat\Fontes\ImagemFundo1024.jpg=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dapp.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crtslv.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crxf_pdf.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crxf_rtf.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\ExportModeller.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dvim.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2ddisk.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dmapi.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dnotes.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dpost.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2frdef.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fcr.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fdif.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fhtml.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fodbc.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fwordw.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2frec.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fsepv.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2ftext.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fwks.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fxml.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fxls.dll=Yes
+D:\WINDOWS\system32\Crpaig80.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\Crxlat32.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\mfc42.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\sscsdk80.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\pg32conv.dll=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\MSVCRT.DLL=Yes
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\P2smon.dll=Yes
+
+[Package|QualiPat 070404|Configure Registry Files]
+Applicable=No
+
+[Package|QualiPat 070404|Configure Remote Servers]
+Applicable=No
+
+[Package|QualiPat 070404|Install Locations]
+X:\QualiPat\Fontes\QualiPat.exe=$(AppPath)
+D:\WINDOWS\system32\msvbvm60.dll=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEAUT32.DLL=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\OLEPRO32.DLL=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\ASYCFILT.DLL=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\STDOLE2.TLB=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\COMCAT.DLL=$(WinSysPathSysFile)
+D:\WINDOWS\system32\HP32V301.DLL=$(WinSysPath)
+D:\WINDOWS\system32\XARRAY32.OCX=$(WinSysPath)
+D:\Arquivos de programas\Arquivos comuns\System\ado\msado25.tlb=$(WinSysPath)
+D:\WINDOWS\system32\crviewer.dll=$(WinSysPath)
+D:\WINDOWS\system32\craxdrt.dll=$(WinSysPath)
+D:\WINDOWS\system32\craxddrt.dll=$(WinSysPath)
+D:\WINDOWS\system32\MSBIND.DLL=$(WinSysPath)
+D:\WINDOWS\system32\MSSTDFMT.DLL=$(WinSysPath)
+D:\WINDOWS\system32\TABCTL32.OCX=$(WinSysPath)
+D:\WINDOWS\system32\DBLIST32.OCX=$(WinSysPath)
+D:\WINDOWS\system32\comdlg32.ocx=$(WinSysPath)
+D:\WINDOWS\system32\COMCTL32.OCX=$(WinSysPath)
+D:\WINDOWS\system32\MSMASK32.OCX=$(WinSysPath)
+D:\WINDOWS\system32\tdbg7.ocx=$(WinSysPath)
+D:\WINDOWS\system32\tdbgpp7.dll=$(WinSysPath)
+D:\WINDOWS\system32\THREED32.OCX=$(WinSysPath)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MFC40.DLL=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MSVCRT40.DLL=$(WinSysPathSysFile)
+D:\WINDOWS\system32\SYSINFO.OCX=$(WinSysPath)
+D:\WINDOWS\system32\Crystl32.OCX=$(WinSysPath)
+D:\WINDOWS\system32\MSCOMCT2.OCX=$(WinSysPath)
+D:\WINDOWS\system32\MSADODC.OCX=$(WinSysPath)
+D:\WINDOWS\system32\MSDATLST.OCX=$(WinSysPath)
+D:\WINDOWS\system32\todg7.ocx=$(WinSysPath)
+D:\WINDOWS\system32\todgub7.dll=$(WinSysPath)
+D:\WINDOWS\system32\MSDATGRD.OCX=$(WinSysPath)
+D:\WINDOWS\system32\COMCT232.OCX=$(WinSysPath)
+D:\WINDOWS\system32\DBImage.ocx=$(WinSysPath)
+D:\WINDOWS\system32\RICHTX32.OCX=$(WinSysPath)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\RICHED32.DLL=$(WinSysPathSysFile)
+D:\WINDOWS\system32\MSRDC20.OCX=$(WinSysPath)
+D:\WINDOWS\system32\MSRDO20.DLL=$(WinSysPath)
+D:\WINDOWS\system32\RDOCURS.DLL=$(WinSysPath)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MDAC_TYP.EXE=$(AppPath)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP.EXE=$(AppPath)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\SETUP1.EXE=$(WinPath)
+D:\WINDOWS\system32\VB6STKIT.DLL=$(WinSysPathSysFile)
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\ST6UNST.EXE=$(WinPath)
+X:\QualiPat\Fontes\Relatorios\RelHistoricoPatrimonio.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelDepreciacaoCategoria.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelDepreciacaoPatrimonio.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelHistoricoMovimentacao.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelRelacaoDePatrimoniosCat.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelManutencaoPorStatus.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelPlanoManutencaoPreventiva.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\Relatorios\RelRelacaoDePatrimonios.rpt=$(AppPath)\Relatorios
+X:\QualiPat\Fontes\QualiAdmFin.ini=$(AppPath)
+X:\QualiPat\Fontes\ImagemFundo640.jpg=$(AppPath)
+X:\QualiPat\Fontes\ImagemFundo800.jpg=$(AppPath)
+X:\QualiPat\Fontes\ImagemFundo1024.jpg=$(AppPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dapp.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crtslv.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crxf_pdf.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\crxf_rtf.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\ExportModeller.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dvim.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2ddisk.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dmapi.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dnotes.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2dpost.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2frdef.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fcr.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fdif.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fhtml.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fodbc.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fwordw.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2frec.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fsepv.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2ftext.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fwks.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fxml.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2fxls.dll=$(WinSysPath)
+D:\WINDOWS\system32\Crpaig80.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\Crxlat32.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\mfc42.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\sscsdk80.dll=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\pg32conv.dll=$(AppPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\MSVCRT.DLL=$(WinSysPath)
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\P2smon.dll=$(WinSysPath)
+
+[Package|QualiPat 070404|Configure Shared Files]
+Applicable=Yes
+X:\QualiPat\Fontes\QualiPat.exe=No
+D:\Arquivos de programas\Microsoft Visual Studio\VB98\Wizards\PDWizard\Redist\MDAC_TYP.EXE=No
+X:\QualiPat\Fontes\Relatorios\RelHistoricoPatrimonio.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelDepreciacaoCategoria.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelDepreciacaoPatrimonio.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelHistoricoMovimentacao.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelRelacaoDePatrimoniosCat.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelManutencaoPorStatus.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelPlanoManutencaoPreventiva.rpt=No
+X:\QualiPat\Fontes\Relatorios\RelRelacaoDePatrimonios.rpt=No
+X:\QualiPat\Fontes\QualiAdmFin.ini=No
+X:\QualiPat\Fontes\ImagemFundo640.jpg=No
+X:\QualiPat\Fontes\ImagemFundo800.jpg=No
+X:\QualiPat\Fontes\ImagemFundo1024.jpg=No
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\DLLs Exportacao Relatorio\u2frdef.dll=No
+Z:\Sistemas\Instalacoes\Sistema Administrativo Financeiro\Dependencias Crystal\pg32conv.dll=No
+
+[Package|QualiPat 070404|Distribution]
+Type=single
+Size=
+Title=QualiPat
+
+[Package|QualiPat 070404|IconGroups]
+Group0=QualiPat
+PrivateGroup0=-1
+Parent0=$(Programs)
+
+[Package|QualiPat 070404|QualiPat]
+Icon1=QualiPat.exe
+Title1=QualiPat
+StartIn1=$(AppPath)
+Key1=Icon1
+
+[Package|QualiPat 070404|Package]
+PackageFolder=X:\QualiPat\Fontes\Package2
+ProjectFolder=X:\QualiPat\Fontes
+ServerSideCab=
+File1=X:\QualiPat\Fontes\Package2\setup.exe
+File2=X:\QualiPat\Fontes\Package2\Setup.Lst
+File3=X:\QualiPat\Fontes\Package2\QualiPat.CAB
+Handler1=PDWizard.FolderDplySubWiz
+Handler2=PDWizard.WebPostDplySubWiz
