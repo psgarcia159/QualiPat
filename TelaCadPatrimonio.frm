@@ -70,7 +70,7 @@ Begin VB.Form TelaCadPatrimonio
             _ExtentX        =   2143
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   117964803
+            Format          =   43253763
             CurrentDate     =   37803
          End
          Begin VB.Label Label1 
@@ -395,7 +395,12 @@ Begin VB.Form TelaCadPatrimonio
       Columns(14).Caption=   "Anexo"
       Columns(14).DataField=   "PossuiAnexo"
       Columns(14)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
-      Columns.Count   =   15
+      Columns(15)._VlistStyle=   0
+      Columns(15)._MaxComboItems=   5
+      Columns(15).Caption=   "Ergonômico"
+      Columns(15).DataField=   "patr_tx_ergonomico"
+      Columns(15)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
+      Columns.Count   =   16
       Splits(0)._UserFlags=   0
       Splits(0).ExtendRightColumn=   -1  'True
       Splits(0).MarqueeStyle=   3
@@ -405,7 +410,7 @@ Begin VB.Form TelaCadPatrimonio
       Splits(0).DividerColor=   12632256
       Splits(0).SpringMode=   0   'False
       Splits(0)._PropDict=   "_ColumnProps,515,0;_UserFlags,518,3"
-      Splits(0)._ColumnProps(0)=   "Columns.Count=15"
+      Splits(0)._ColumnProps(0)=   "Columns.Count=16"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=1852"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
       Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=1773"
@@ -497,6 +502,12 @@ Begin VB.Form TelaCadPatrimonio
       Splits(0)._ColumnProps(89)=   "Column(14)._EditAlways=0"
       Splits(0)._ColumnProps(90)=   "Column(14)._ColStyle=17"
       Splits(0)._ColumnProps(91)=   "Column(14).Order=15"
+      Splits(0)._ColumnProps(92)=   "Column(15).Width=2725"
+      Splits(0)._ColumnProps(93)=   "Column(15).DividerColor=0"
+      Splits(0)._ColumnProps(94)=   "Column(15)._WidthInPix=2646"
+      Splits(0)._ColumnProps(95)=   "Column(15)._EditAlways=0"
+      Splits(0)._ColumnProps(96)=   "Column(15)._ColStyle=20"
+      Splits(0)._ColumnProps(97)=   "Column(15).Order=16"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
@@ -617,27 +628,31 @@ Begin VB.Form TelaCadPatrimonio
       _StyleDefs(93)  =   "Splits(0).Columns(14).HeadingStyle:id=83,.parent=14"
       _StyleDefs(94)  =   "Splits(0).Columns(14).FooterStyle:id=84,.parent=15"
       _StyleDefs(95)  =   "Splits(0).Columns(14).EditorStyle:id=85,.parent=17"
-      _StyleDefs(96)  =   "Named:id=33:Normal"
-      _StyleDefs(97)  =   ":id=33,.parent=0"
-      _StyleDefs(98)  =   "Named:id=34:Heading"
-      _StyleDefs(99)  =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(100) =   ":id=34,.wraptext=-1"
-      _StyleDefs(101) =   "Named:id=35:Footing"
-      _StyleDefs(102) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
-      _StyleDefs(103) =   "Named:id=36:Selected"
-      _StyleDefs(104) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&,.locked=0"
-      _StyleDefs(105) =   "Named:id=37:Caption"
-      _StyleDefs(106) =   ":id=37,.parent=34,.alignment=2"
-      _StyleDefs(107) =   "Named:id=38:HighlightRow"
-      _StyleDefs(108) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
-      _StyleDefs(109) =   "Named:id=39:EvenRow"
-      _StyleDefs(110) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
-      _StyleDefs(111) =   "Named:id=40:OddRow"
-      _StyleDefs(112) =   ":id=40,.parent=33"
-      _StyleDefs(113) =   "Named:id=41:RecordSelector"
-      _StyleDefs(114) =   ":id=41,.parent=34"
-      _StyleDefs(115) =   "Named:id=42:FilterBar"
-      _StyleDefs(116) =   ":id=42,.parent=33"
+      _StyleDefs(96)  =   "Splits(0).Columns(15).Style:id=106,.parent=13"
+      _StyleDefs(97)  =   "Splits(0).Columns(15).HeadingStyle:id=103,.parent=14"
+      _StyleDefs(98)  =   "Splits(0).Columns(15).FooterStyle:id=104,.parent=15"
+      _StyleDefs(99)  =   "Splits(0).Columns(15).EditorStyle:id=105,.parent=17"
+      _StyleDefs(100) =   "Named:id=33:Normal"
+      _StyleDefs(101) =   ":id=33,.parent=0"
+      _StyleDefs(102) =   "Named:id=34:Heading"
+      _StyleDefs(103) =   ":id=34,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(104) =   ":id=34,.wraptext=-1"
+      _StyleDefs(105) =   "Named:id=35:Footing"
+      _StyleDefs(106) =   ":id=35,.parent=33,.valignment=2,.bgcolor=&H8000000F&,.fgcolor=&H80000012&"
+      _StyleDefs(107) =   "Named:id=36:Selected"
+      _StyleDefs(108) =   ":id=36,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&,.locked=0"
+      _StyleDefs(109) =   "Named:id=37:Caption"
+      _StyleDefs(110) =   ":id=37,.parent=34,.alignment=2"
+      _StyleDefs(111) =   "Named:id=38:HighlightRow"
+      _StyleDefs(112) =   ":id=38,.parent=33,.bgcolor=&H8000000D&,.fgcolor=&H8000000E&"
+      _StyleDefs(113) =   "Named:id=39:EvenRow"
+      _StyleDefs(114) =   ":id=39,.parent=33,.bgcolor=&HFFFF00&"
+      _StyleDefs(115) =   "Named:id=40:OddRow"
+      _StyleDefs(116) =   ":id=40,.parent=33"
+      _StyleDefs(117) =   "Named:id=41:RecordSelector"
+      _StyleDefs(118) =   ":id=41,.parent=34"
+      _StyleDefs(119) =   "Named:id=42:FilterBar"
+      _StyleDefs(120) =   ":id=42,.parent=33"
    End
    Begin Threed.SSPanel PanBotoes 
       Height          =   435
@@ -1258,7 +1273,7 @@ Private Sub CmdConfirmaDEP_Click()
     Do While Not XLO_PATRIMONIOS.EOF
 
         XLT_PATRIMONIO = XLO_PATRIMONIOS!patr_cd_Patrimonio
-        XLT_PCR = FunNulo(XLO_PATRIMONIOS!cere_cd_pcr)
+        XLT_PCR = FunNulo(XLO_PATRIMONIOS!cere_cd_Pcr)
         XLT_CODCATEGORIA = CStr(XLO_PATRIMONIOS!capa_cd_categoria)
         XLF_MESESDEPRECIADO = Val(FunNulo(XLO_PATRIMONIOS!patr_nr_QtdMeses))
         XLF_MESESTOTAL = XLO_PATRIMONIOS!patr_nr_MesesDep
@@ -1526,7 +1541,7 @@ Private Sub CmdConfirmaDEP_Click()
                         XLI_LANCAMENTO & "," & _
                         PCodEmpresa & ",'" & _
                         XLO_CHECAGEM!plco_cd_ContaDespesa & "'," & _
-                        XLO_CHECAGEM!cere_cd_pcr & ", '" & _
+                        XLO_CHECAGEM!cere_cd_Pcr & ", '" & _
                         XLO_CHECAGEM!plco_cd_contaAtivo & "', " & _
                         "Null" & ", " & _
                         FunTrataFloat(XLO_CHECAGEM!Depreciacao) & ", '" & _
@@ -1576,7 +1591,7 @@ Private Sub CmdConfirmaDEP_Click()
                                     XLO_CATEGORIA!plco_cd_ContaReceitaDiferida & "'," & _
                                     "Null" & ", '" & _
                                     XLO_CATEGORIA!plco_cd_ContaReceitaConvenio & "', '" & _
-                                    XLO_CHECAGEM!cere_cd_pcr & "', " & _
+                                    XLO_CHECAGEM!cere_cd_Pcr & "', " & _
                                     FunTrataFloat(XLO_CHECAGEM!Depreciacao) & ", '" & _
                                     XLT_HISTORICO & "', '" & _
                                     "PD" & "','" & _
