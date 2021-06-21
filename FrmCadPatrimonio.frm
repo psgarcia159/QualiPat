@@ -1,11 +1,11 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form FrmCadPatrimonio 
    BorderStyle     =   1  'Fixed Single
@@ -93,10 +93,10 @@ Begin VB.Form FrmCadPatrimonio
       TabCaption(1)   =   "Depreciação"
       TabPicture(1)   =   "FrmCadPatrimonio.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "TDBGrid1"
-      Tab(1).Control(1)=   "DatDepreciacao"
-      Tab(1).Control(2)=   "Frame1"
-      Tab(1).Control(3)=   "CmdExcluiDepreciacao"
+      Tab(1).Control(0)=   "CmdExcluiDepreciacao"
+      Tab(1).Control(1)=   "Frame1"
+      Tab(1).Control(2)=   "DatDepreciacao"
+      Tab(1).Control(3)=   "TDBGrid1"
       Tab(1).ControlCount=   4
       Begin VB.CommandButton CmdExcluiDepreciacao 
          Caption         =   "&Excluir Depreciação"
@@ -583,7 +583,7 @@ Begin VB.Form FrmCadPatrimonio
             _ExtentY        =   582
             _Version        =   393216
             CustomFormat    =   "dd/MM/yy"
-            Format          =   118358019
+            Format          =   117964803
             CurrentDate     =   37727
          End
          Begin VB.TextBox TxtObservacao 
@@ -737,6 +737,23 @@ Begin VB.Form FrmCadPatrimonio
          TabIndex        =   21
          Top             =   4200
          Width           =   10755
+         Begin VB.CheckBox ChkErgonomico 
+            Caption         =   "Ergonômico"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   375
+            Left            =   4800
+            TabIndex        =   58
+            Top             =   2640
+            Width           =   2350
+         End
          Begin VB.CommandButton CmdVisualizar 
             Caption         =   "Visualizar"
             Height          =   375
@@ -835,7 +852,7 @@ Begin VB.Form FrmCadPatrimonio
             _Version        =   393216
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
-            Format          =   118358019
+            Format          =   117964803
             CurrentDate     =   37727
          End
          Begin MSAdodcLib.Adodc Datfornecedor 
@@ -946,7 +963,7 @@ Begin VB.Form FrmCadPatrimonio
             CheckBox        =   -1  'True
             CustomFormat    =   "dd/MM/yy"
             DateIsNull      =   -1  'True
-            Format          =   118358019
+            Format          =   117964803
             CurrentDate     =   37727
          End
          Begin Threed.SSPanel TxtAnexo 
@@ -1227,7 +1244,7 @@ Begin VB.Form FrmCadPatrimonio
          Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
          Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=1482"
          Splits(0)._ColumnProps(4)=   "Column(0)._EditAlways=0"
-         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=131601"
+         Splits(0)._ColumnProps(5)=   "Column(0)._ColStyle=2097681"
          Splits(0)._ColumnProps(6)=   "Column(0).WrapText=1"
          Splits(0)._ColumnProps(7)=   "Column(0).Order=1"
          Splits(0)._ColumnProps(8)=   "Column(1).Width=2064"
@@ -1242,21 +1259,21 @@ Begin VB.Form FrmCadPatrimonio
          Splits(0)._ColumnProps(17)=   "Column(2).DividerColor=0"
          Splits(0)._ColumnProps(18)=   "Column(2)._WidthInPix=5847"
          Splits(0)._ColumnProps(19)=   "Column(2)._EditAlways=0"
-         Splits(0)._ColumnProps(20)=   "Column(2)._ColStyle=131600"
+         Splits(0)._ColumnProps(20)=   "Column(2)._ColStyle=2097680"
          Splits(0)._ColumnProps(21)=   "Column(2).WrapText=1"
          Splits(0)._ColumnProps(22)=   "Column(2).Order=3"
          Splits(0)._ColumnProps(23)=   "Column(3).Width=2699"
          Splits(0)._ColumnProps(24)=   "Column(3).DividerColor=0"
          Splits(0)._ColumnProps(25)=   "Column(3)._WidthInPix=2619"
          Splits(0)._ColumnProps(26)=   "Column(3)._EditAlways=0"
-         Splits(0)._ColumnProps(27)=   "Column(3)._ColStyle=131600"
+         Splits(0)._ColumnProps(27)=   "Column(3)._ColStyle=2097680"
          Splits(0)._ColumnProps(28)=   "Column(3).WrapText=1"
          Splits(0)._ColumnProps(29)=   "Column(3).Order=4"
          Splits(0)._ColumnProps(30)=   "Column(4).Width=2725"
          Splits(0)._ColumnProps(31)=   "Column(4).DividerColor=0"
          Splits(0)._ColumnProps(32)=   "Column(4)._WidthInPix=2646"
          Splits(0)._ColumnProps(33)=   "Column(4)._EditAlways=0"
-         Splits(0)._ColumnProps(34)=   "Column(4)._ColStyle=131600"
+         Splits(0)._ColumnProps(34)=   "Column(4)._ColStyle=2097680"
          Splits(0)._ColumnProps(35)=   "Column(4).WrapText=1"
          Splits(0)._ColumnProps(36)=   "Column(4).Order=5"
          Splits(0)._ColumnProps(37)=   "Column(4)._MinWidth=64010080"
@@ -2184,6 +2201,12 @@ Private Sub CmdGravar_Click()
         XLO_RSPATRIMONIO!patr_tx_deprecia = "N"
       End If
       
+      If ChkErgonomico.Value = 1 Then
+        XLO_RSPATRIMONIO!patr_tx_ergonomico = "S"
+      Else
+        XLO_RSPATRIMONIO!patr_tx_ergonomico = "N"
+      End If
+      
     'End If
     
     If TxtValDepreciado.Text <> "" Then
@@ -2514,6 +2537,7 @@ Private Sub CmdNovo_Click()
   MskCategoria_LostFocus
   TabPatrimonio.TabEnabled(1) = False
   ChkDepreciacao.Value = Unchecked
+  ChkErgonomico.Value = Unchecked
   DtpCompra.Value = Date
   DtpCadastro.Value = Date
   TxtObservacao.Text = ""
@@ -2741,6 +2765,10 @@ Private Sub Form_Load()
     
     If XLO_RSPATRIMONIO.Fields("patr_tx_deprecia") = "S" Then
         ChkDepreciacao.Value = 1
+    End If
+    
+    If XLO_RSPATRIMONIO.Fields("patr_tx_ergonomico") = "S" Then
+        ChkErgonomico.Value = 1
     End If
     
     If Not IsNull(XLO_RSPATRIMONIO.Fields("patr_tx_NotaFiscal")) Then

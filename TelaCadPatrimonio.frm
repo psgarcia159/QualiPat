@@ -1,10 +1,10 @@
 VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form TelaCadPatrimonio 
    Caption         =   "Tabela de Manutenção do Patrimônio"
@@ -70,7 +70,7 @@ Begin VB.Form TelaCadPatrimonio
             _ExtentX        =   2143
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   130351107
+            Format          =   117964803
             CurrentDate     =   37803
          End
          Begin VB.Label Label1 
@@ -959,32 +959,32 @@ Private Declare Function GetDesktopWindow Lib "user32" () As Long
 
 '*****************************************************************************************
 'Variaveis que guardarão valores específicos de cada formulário
-Dim PrimeiraVez As Boolean
+Dim PRIMEIRAVEZ As Boolean
 
-Dim FRM_ContFil As Integer ' Contador que armazena o número de filtros ativos
-Dim FRM_Ordem As String ' Nome do Campo que tem a chave da Tabela ativa
-Dim FRM_Campos_Obrig As String ' Lista dos campos que são obrigatórios na tabela
-Dim FRM_TipoVar As String ' Tipo do campo a ser filtrado
-Dim FRM_FiltroOrig As String ' Indica os filtros determinados pelo próprio sistema
-Dim FRM_FiltroAtual As String ' Indica o filtro atual da tabela corrente
-Dim FRM_filtra_especial As Integer ' Indica se a tabela utilizada possui filtros pré-definidos pelo sistema em FiltroOrig
-Dim FRM_Tem_Filtro As Boolean ' Informa se já foi relizado um filtro na tabela pelo usuário
-Dim FRM_ConTelaOrdem As Integer ' Indica o número de chaves utilizados para ordenação
-Dim FRM_Quantid As Long  ' Quantidade de registros da tabela
-Dim FRM_Filtrou As Boolean ' Informa se Algum campo foi filtrado
-Dim FRM_Ordens() As Integer    ' Vetor que mantem a ordem dos campos
-Dim FRM_Filtros() As String ' Array para armazenar os Filtros da Tabela
+Dim FRM_CONTFIL As Integer ' Contador que armazena o número de filtros ativos
+Dim FRM_ORDEM As String ' Nome do Campo que tem a chave da Tabela ativa
+Dim FRM_CAMPOS_OBRIG As String ' Lista dos campos que são obrigatórios na tabela
+Dim FRM_TIPOVAR As String ' Tipo do campo a ser filtrado
+Dim FRM_FILTROORIG As String ' Indica os filtros determinados pelo próprio sistema
+Dim FRM_FILTROATUAL As String ' Indica o filtro atual da tabela corrente
+Dim FRM_FILTRA_ESPECIAL As Integer ' Indica se a tabela utilizada possui filtros pré-definidos pelo sistema em FiltroOrig
+Dim FRM_TEM_FILTRO As Boolean ' Informa se já foi relizado um filtro na tabela pelo usuário
+Dim FRM_CONTELAORDEM As Integer ' Indica o número de chaves utilizados para ordenação
+Dim FRM_QUANTID As Long  ' Quantidade de registros da tabela
+Dim FRM_FILTROU As Boolean ' Informa se Algum campo foi filtrado
+Dim FRM_ORDENS() As Integer    ' Vetor que mantem a ordem dos campos
+Dim FRM_FILTROS() As String ' Array para armazenar os Filtros da Tabela
 
-Dim FRM_BarraFerramentasPressionada As Boolean
-Dim FRM_VariasVezes As Boolean    'Indica se vai executar a insercao na TelaPadrao varias ou uma vez
-Dim FRM_XInserir As String        'Flag para identificar se entrou na rotina para inserir ou alterar ('I'Inserir, 'A'Alterar, 'C'Consultar)
-Dim FRM_XOrigem As String         'Identifica a origem (que formulario) chamou o formulário ativo
-Dim FRM_SQLAtivo As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
+Dim FRM_BARRAFERRAMENTASPRESSIONADA As Boolean
+Dim FRM_VARIASVEZES As Boolean    'Indica se vai executar a insercao na TelaPadrao varias ou uma vez
+Dim FRM_XINSERIR As String        'Flag para identificar se entrou na rotina para inserir ou alterar ('I'Inserir, 'A'Alterar, 'C'Consultar)
+Dim FRM_XORIGEM As String         'Identifica a origem (que formulario) chamou o formulário ativo
+Dim FRM_SQLATIVO As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
 
-Private Sub subHabilitaBotoes()
+Private Sub SubHabilitaBotoes()
 
     Dim SN As Boolean
-    If FunTabelaVazia(adodc1) Then
+    If FunTabelaVazia(Adodc1) Then
         SN = False
     Else
         SN = True
@@ -1012,68 +1012,68 @@ Sub subTelaValoresGlobais(GuardaOUPegaValores As String)
 
     Dim Count As Integer, Count2 As Integer
     If GuardaOUPegaValores = "G" Then 'Guardando variáveis de definição da tela
-        FRM_ContFil = ContFil
-        FRM_Ordem = Ordem
-        FRM_Campos_Obrig = Campos_Obrig
-        FRM_TipoVar = TipoVar
-        FRM_FiltroOrig = FiltroOrig
-        FRM_FiltroAtual = FiltroAtual
-        FRM_filtra_especial = filtra_especial
-        FRM_Tem_Filtro = Tem_Filtro
-        FRM_ConTelaOrdem = ConTelaOrdem
-        FRM_Quantid = Quantid
-        FRM_Filtrou = Filtrou
-        FRM_BarraFerramentasPressionada = BarraFerramentasPressionada
-        FRM_VariasVezes = VariasVezes
-        FRM_XInserir = XInserir
-        FRM_XOrigem = XOrigem
-        FRM_SQLAtivo = SQLAtivo
+        FRM_CONTFIL = ContFil
+        FRM_ORDEM = Ordem
+        FRM_CAMPOS_OBRIG = Campos_Obrig
+        FRM_TIPOVAR = TipoVar
+        FRM_FILTROORIG = FiltroOrig
+        FRM_FILTROATUAL = FiltroAtual
+        FRM_FILTRA_ESPECIAL = filtra_especial
+        FRM_TEM_FILTRO = Tem_Filtro
+        FRM_CONTELAORDEM = ConTelaOrdem
+        FRM_QUANTID = Quantid
+        FRM_FILTROU = Filtrou
+        FRM_BARRAFERRAMENTASPRESSIONADA = BarraFerramentasPressionada
+        FRM_VARIASVEZES = VariasVezes
+        FRM_XINSERIR = XInserir
+        FRM_XORIGEM = XOrigem
+        FRM_SQLATIVO = SQLAtivo
         
-        ReDim FRM_Filtros(UBound(Filtros, 1), UBound(Filtros, 2))
-        ReDim FRM_Ordens(UBound(Ordens, 1)) As Integer
+        ReDim FRM_FILTROS(UBound(Filtros, 1), UBound(Filtros, 2))
+        ReDim FRM_ORDENS(UBound(Ordens, 1)) As Integer
         
         For Count = LBound(Filtros, 1) To UBound(Filtros, 1)
             For Count2 = LBound(Filtros, 2) To UBound(Filtros, 2)
-                FRM_Filtros(Count, Count2) = Filtros(Count, Count2)
+                FRM_FILTROS(Count, Count2) = Filtros(Count, Count2)
             Next Count2
         Next Count
         For Count = LBound(Ordens) To UBound(Ordens)
-            FRM_Ordens(Count) = Ordens(Count)
+            FRM_ORDENS(Count) = Ordens(Count)
         Next Count
     ElseIf GuardaOUPegaValores = "P" Then  'Regravando os valores relativos a tela atual variáveis de definição da tela
-        ContFil = FRM_ContFil
-        Ordem = FRM_Ordem
-        Campos_Obrig = FRM_Campos_Obrig
-        TipoVar = FRM_TipoVar
-        FiltroOrig = FRM_FiltroOrig
-        FiltroAtual = FRM_FiltroAtual
-        filtra_especial = FRM_filtra_especial
-        Tem_Filtro = FRM_Tem_Filtro
-        ConTelaOrdem = FRM_ConTelaOrdem
-        Quantid = FRM_Quantid
-        Filtrou = FRM_Filtrou
-        BarraFerramentasPressionada = FRM_BarraFerramentasPressionada
-        VariasVezes = FRM_VariasVezes
-        XInserir = FRM_XInserir
-        XOrigem = FRM_XOrigem
-        SQLAtivo = FRM_SQLAtivo
+        ContFil = FRM_CONTFIL
+        Ordem = FRM_ORDEM
+        Campos_Obrig = FRM_CAMPOS_OBRIG
+        TipoVar = FRM_TIPOVAR
+        FiltroOrig = FRM_FILTROORIG
+        FiltroAtual = FRM_FILTROATUAL
+        filtra_especial = FRM_FILTRA_ESPECIAL
+        Tem_Filtro = FRM_TEM_FILTRO
+        ConTelaOrdem = FRM_CONTELAORDEM
+        Quantid = FRM_QUANTID
+        Filtrou = FRM_FILTROU
+        BarraFerramentasPressionada = FRM_BARRAFERRAMENTASPRESSIONADA
+        VariasVezes = FRM_VARIASVEZES
+        XInserir = FRM_XINSERIR
+        XOrigem = FRM_XORIGEM
+        SQLAtivo = FRM_SQLATIVO
 
-        ReDim Filtros(UBound(FRM_Filtros, 1), UBound(FRM_Filtros, 2))
-        ReDim Ordens(UBound(FRM_Ordens, 1))
+        ReDim Filtros(UBound(FRM_FILTROS, 1), UBound(FRM_FILTROS, 2))
+        ReDim Ordens(UBound(FRM_ORDENS, 1))
         
-        For Count = LBound(FRM_Filtros, 1) To UBound(FRM_Filtros, 1)
-            For Count2 = LBound(FRM_Filtros, 2) To UBound(FRM_Filtros, 2)
-                Filtros(Count, Count2) = FRM_Filtros(Count, Count2)
+        For Count = LBound(FRM_FILTROS, 1) To UBound(FRM_FILTROS, 1)
+            For Count2 = LBound(FRM_FILTROS, 2) To UBound(FRM_FILTROS, 2)
+                Filtros(Count, Count2) = FRM_FILTROS(Count, Count2)
             Next Count2
         Next Count
-        For Count = LBound(FRM_Ordens) To UBound(FRM_Ordens)
-            Ordens(Count) = FRM_Ordens(Count)
+        For Count = LBound(FRM_ORDENS) To UBound(FRM_ORDENS)
+            Ordens(Count) = FRM_ORDENS(Count)
         Next Count
     End If
     
 End Sub
 
-Private Sub subDesabilitaBotoes()
+Private Sub SubDesabilitaBotoes()
 
     CmdInserir.Enabled = False
     CmdExcluir.Enabled = False
@@ -1088,7 +1088,7 @@ End Sub
 Private Sub cboLocalizar_Change()
 
   If cboLocalizar.BoundText <> "" Then
-      adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+      Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
   End If
 
 End Sub
@@ -1100,7 +1100,7 @@ Private Sub CmdAltCodigo_Click()
   PanAlterarCodigo.Top = (TDBGrid1.Height - PanAlterarCodigo.Height) / 2
   TDBGrid1.Enabled = False
   PanAlterarCodigo.Visible = True
-  LblCodOriginal.Caption = adodc1.Recordset!patr_cd_patrimonio
+  LblCodOriginal.Caption = Adodc1.Recordset!patr_cd_Patrimonio
   MskCodNovo.PromptInclude = False
   MskCodNovo.Text = ""
   MskCodNovo.PromptInclude = True
@@ -1108,7 +1108,7 @@ Private Sub CmdAltCodigo_Click()
   
 End Sub
 
-Private Sub CmdAlterar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdAlterar_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Altera o registro selecionado na tabela"
 End Sub
 
@@ -1207,13 +1207,13 @@ Private Sub CmdConfirmaDEP_Click()
         'Fazer um loop e ir apagando de um em um
         Do While Not XLO_CHECAGEM.EOF
            
-           If adodc1.Recordset.Fields("patr_nr_MesesDep") > adodc1.Recordset.Fields("patr_nr_QtdMeses") Then
+           If Adodc1.Recordset.Fields("patr_nr_MesesDep") > Adodc1.Recordset.Fields("patr_nr_QtdMeses") Then
                 
                 XLT_SQL = "UPDATE Patrimonios SET " & _
                               "patr_nr_QtdMeses = (patr_nr_QtdMeses - 1), " & _
                               "patr_vl_ValDepreciado = patr_vl_ValDepreciado - " & Str(XLO_CHECAGEM!depr_vl_depreciacao) & ", " & _
                               "patr_tx_depreciado = 'N' " & _
-                          "WHERE patr_cd_patrimonio = '" & XLO_CHECAGEM!patr_cd_patrimonio & "'"
+                          "WHERE patr_cd_patrimonio = '" & XLO_CHECAGEM!patr_cd_Patrimonio & "'"
                 Conexao.Execute XLT_SQL
                 
             XLO_CHECAGEM.MoveNext
@@ -1257,7 +1257,7 @@ Private Sub CmdConfirmaDEP_Click()
 
     Do While Not XLO_PATRIMONIOS.EOF
 
-        XLT_PATRIMONIO = XLO_PATRIMONIOS!patr_cd_patrimonio
+        XLT_PATRIMONIO = XLO_PATRIMONIOS!patr_cd_Patrimonio
         XLT_PCR = FunNulo(XLO_PATRIMONIOS!cere_cd_pcr)
         XLT_CODCATEGORIA = CStr(XLO_PATRIMONIOS!capa_cd_categoria)
         XLF_MESESDEPRECIADO = Val(FunNulo(XLO_PATRIMONIOS!patr_nr_QtdMeses))
@@ -1446,7 +1446,7 @@ Private Sub CmdConfirmaDEP_Click()
         Else
             If XLB_PRIMEIRAVEZ = False Then
                 'Linha de código inserida em: 05/09/08 - Patrícia
-                MsgBox "O patrimônio " & XLO_PATRIMONIOS!patr_cd_patrimonio & "  não pode ser depreciado, pois o período da compra é posterior a data a depreciar.", vbInformation, "ATENÇÃO"
+                MsgBox "O patrimônio " & XLO_PATRIMONIOS!patr_cd_Patrimonio & "  não pode ser depreciado, pois o período da compra é posterior a data a depreciar.", vbInformation, "ATENÇÃO"
                 
                 If MsgBox("Deseja ignorar essa mensagem para as próximas ocorrências ?", vbInformation + vbYesNo, "Informação") <> vbNo Then
                     XLB_PRIMEIRAVEZ = True
@@ -1505,7 +1505,7 @@ Private Sub CmdConfirmaDEP_Click()
     Do While Not XLO_CHECAGEM.EOF
     
         XLI_LANCAMENTO = XLI_LANCAMENTO + 1
-        XLT_HISTORICO = "DEPRECIACAO MENSAL DE " & UCase(XLO_CHECAGEM!depr_tx_categoria) & "-" & Trim(XLO_CHECAGEM!patr_cd_patrimonio)
+        XLT_HISTORICO = "DEPRECIACAO MENSAL DE " & UCase(XLO_CHECAGEM!depr_tx_categoria) & "-" & Trim(XLO_CHECAGEM!patr_cd_Patrimonio)
         XLT_SQL = "INSERT INTO Lancamentos (" & _
                         "lanc_dt_Data, " & _
                         "lanc_nr_Lote, " & _
@@ -1532,7 +1532,7 @@ Private Sub CmdConfirmaDEP_Click()
                         FunTrataFloat(XLO_CHECAGEM!Depreciacao) & ", '" & _
                         XLT_HISTORICO & "', '" & _
                         "PD" & "','" & _
-                         XLO_CHECAGEM!patr_cd_patrimonio & "'" & _
+                         XLO_CHECAGEM!patr_cd_Patrimonio & "'" & _
                         ")"
                         'Alteração em 05/09/08 - Patrícia.Linha de código anterior: XLT_PATRIMONIO & "')" - Linha de código atual:XLO_CHECAGEM!patr_cd_Patrimonio & "'"
         Conexao.Execute XLT_SQL
@@ -1546,10 +1546,10 @@ Private Sub CmdConfirmaDEP_Click()
             
             While Not XLO_CATEGORIA.EOF
             
-                If XLO_CATEGORIA!patr_cd_patrimonio = XLO_CHECAGEM!patr_cd_patrimonio And XLB_ACHOU = False Then
+                If XLO_CATEGORIA!patr_cd_Patrimonio = XLO_CHECAGEM!patr_cd_Patrimonio And XLB_ACHOU = False Then
                 
                     XLI_LANCAMENTO = XLI_LANCAMENTO + 1
-                    XLT_HISTORICO = "APROPRIACAO DA RECEITA REFERENTE A PATRIMONIOS ADQUIRIDOS COM RECURSOS PUBLICOS, " & UCase(XLO_CHECAGEM!depr_tx_categoria) & ", N. DO BP " & Trim(XLO_CHECAGEM!patr_cd_patrimonio)
+                    XLT_HISTORICO = "APROPRIACAO DA RECEITA REFERENTE A PATRIMONIOS ADQUIRIDOS COM RECURSOS PUBLICOS, " & UCase(XLO_CHECAGEM!depr_tx_categoria) & ", N. DO BP " & Trim(XLO_CHECAGEM!patr_cd_Patrimonio)
                     If Not IsNull(XLO_CATEGORIA!focl_tx_RazaoSocial) Then XLT_HISTORICO = XLT_HISTORICO & ", FORNECEDOR " & XLO_CATEGORIA!focl_tx_RazaoSocial
                     If Not IsNull(XLO_CATEGORIA!patr_tx_NotaFiscal) Then XLT_HISTORICO = XLT_HISTORICO & ", NOTA FISCAL " & XLO_CATEGORIA!patr_tx_NotaFiscal
                     If Not IsNull(XLO_CATEGORIA!patr_dt_compra) Then XLT_HISTORICO = XLT_HISTORICO & ", DATA DE AQUISICAO " & Format(XLO_CATEGORIA!patr_dt_compra, "DD/MM/YYYY")
@@ -1580,7 +1580,7 @@ Private Sub CmdConfirmaDEP_Click()
                                     FunTrataFloat(XLO_CHECAGEM!Depreciacao) & ", '" & _
                                     XLT_HISTORICO & "', '" & _
                                     "PD" & "','" & _
-                                     XLO_CHECAGEM!patr_cd_patrimonio & "'" & _
+                                     XLO_CHECAGEM!patr_cd_Patrimonio & "'" & _
                                     ")"
                                                         
                     Conexao.Execute XLT_SQL
@@ -1635,12 +1635,12 @@ Private Sub CmdConfirmar_Click()
   Else
     XLO_CODIGO.Close
     Conexao.Execute "UPDATE Patrimonios SET patr_cd_Patrimonio='" & MskCodNovo.Text & "'" & _
-                    " WHERE patr_cd_Patrimonio ='" & adodc1.Recordset!patr_cd_patrimonio & "'" & _
+                    " WHERE patr_cd_Patrimonio ='" & Adodc1.Recordset!patr_cd_Patrimonio & "'" & _
                     " AND empr_cd_empresa = " & PCodEmpresa & ""
   End If
   
   Conexao.CommitTrans
-  adodc1.Recordset.Requery adCmdText
+  Adodc1.Recordset.Requery adCmdText
   
   Call CmdRetornar_Click
 End Sub
@@ -1649,7 +1649,7 @@ Private Sub CmdDepreciacao_Click()
 
     If Not FunVerifica_Permissao("Depreciacao", 1) Then Exit Sub
     
-    Call subDesabilitaBotoes
+    Call SubDesabilitaBotoes
     PanDepreciacao.Visible = True
     PanDepreciacao.Left = Int((TDBGrid1.Width - PanDepreciacao.Width) / 2)
     PanDepreciacao.Top = Int((TDBGrid1.Height - PanDepreciacao.Height) / 2)
@@ -1660,7 +1660,7 @@ End Sub
 
 Private Sub CmdDesisteDEP_Click()
     
-    Call subHabilitaBotoes
+    Call SubHabilitaBotoes
     PanDepreciacao.Visible = False
 End Sub
 
@@ -1682,10 +1682,10 @@ Private Sub cmdExcluirAnexo_Click()
     Me.MousePointer = vbHourglass
     
     Conexao.BeginTrans
-    Conexao.Execute "UPDATE Patrimonios SET patr_im_Anexo = NULL WHERE patr_cd_patrimonio = '" & adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
+    Conexao.Execute "UPDATE Patrimonios SET patr_im_Anexo = NULL WHERE patr_cd_patrimonio = '" & Adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
     Conexao.CommitTrans
 
-    subrecarregadadosNV adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+    subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
 
     TDBGrid1.SetFocus
     TelaCadPatrimonio.MousePointer = vbDefault
@@ -1762,7 +1762,7 @@ Private Sub cmdExport_Click()
           
     Screen.MousePointer = vbDefault
     
-    MsgBox "Total exportado: " & adodc1.Recordset.RecordCount & " registros", vbInformation, "Informação"
+    MsgBox "Total exportado: " & Adodc1.Recordset.RecordCount & " registros", vbInformation, "Informação"
 End Sub
 
 Private Sub CmdPreventiva_Click()
@@ -1770,8 +1770,8 @@ Private Sub CmdPreventiva_Click()
   If Not FunVerifica_Permissao("TelaMovPrevPatrimonio", 1) Then Exit Sub
   
   XOrigem = "TelaCadPatrimonio"
-  xChave = adodc1.Recordset.Fields("patr_cd_patrimonio")
-  XGT_CODIGO = adodc1.Recordset.Fields("patr_cd_patrimonio")
+  xChave = Adodc1.Recordset.Fields("patr_cd_patrimonio")
+  XGT_CODIGO = Adodc1.Recordset.Fields("patr_cd_patrimonio")
   TelaMovPrevPatrimonio.Show
   
 End Sub
@@ -1780,7 +1780,7 @@ Private Sub CmdRemoverFiltro_Click()
     
     Dim XLI_FIL As Integer
     
-    subDesabilitaBotoes
+    SubDesabilitaBotoes
 
     Set Formulario = TelaCadPatrimonio
     subTelaValoresGlobais "P"
@@ -1789,14 +1789,14 @@ Private Sub CmdRemoverFiltro_Click()
     
     If Filtrou = True Then
         XLI_FIL = ContFil
-        subContaReg adodc1
-        subrecarregadadosNV adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+        subContaReg Adodc1
+        subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
         ContFil = XLI_FIL
     End If
 
-    subHabilitaBotoes
+    SubHabilitaBotoes
     
-    If FunTabelaVazia(adodc1) Then
+    If FunTabelaVazia(Adodc1) Then
        CmdAlterar.Enabled = False
        CmdExcluir.Enabled = False
        CmdOrdem.Enabled = False
@@ -1806,7 +1806,7 @@ Private Sub CmdRemoverFiltro_Click()
 
 End Sub
 
-Private Sub CmdRemoverFiltro_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdRemoverFiltro_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Mostra os filtros ativos da tabela"
 End Sub
 
@@ -1818,13 +1818,13 @@ Private Sub CmdAlterar_Click()
     
     TelaCadPatrimonio.MousePointer = vbHourglass
     XInserir = "A"
-    Chave = adodc1.Recordset.Fields("patr_cd_patrimonio")
-    subDesabilitaBotoes
+    Chave = Adodc1.Recordset.Fields("patr_cd_patrimonio")
+    SubDesabilitaBotoes
     FrmCadPatrimonio.Show 1
-    subrecarregadadosNV adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
-    subHabilitaBotoes
+    subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
+    SubHabilitaBotoes
     cboLocalizar.BoundText = Chave
-    If Not IsNull(cboLocalizar.SelectedItem) Then adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+    If Not IsNull(cboLocalizar.SelectedItem) Then Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
     TelaCadPatrimonio.MousePointer = vbDefault
     
 Exit Sub
@@ -1834,11 +1834,11 @@ TrataErro:
     
 End Sub
 
-Private Sub CmdImprimir_Click()
+Private Sub cmdImprimir_Click()
   Call subImprimeListagemGRID(1, TDBGrid1.PrintInfo, "Listagem de Patrimonios")
 End Sub
 
-Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdImprimir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Imprime os dados da tabela"
 End Sub
 
@@ -1857,17 +1857,17 @@ Private Sub CmdSair_Click()
     
 End Sub
 
-Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdSair_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Retorna à tela principal"
 End Sub
 Private Sub CmdOrdem_Click()
     
-    subDesabilitaBotoes
+    SubDesabilitaBotoes
     Set Formulario = TelaCadPatrimonio
     subTelaValoresGlobais "P"
     TelaOrdem.Show 1
     subTelaValoresGlobais "G"
-    subHabilitaBotoes
+    SubHabilitaBotoes
     
     lblLocalizar.Caption = "Localizar " & xLocalDescricao & ": "
     cboLocalizar.ListField = xLocalCampo
@@ -1878,7 +1878,7 @@ Private Sub CmdOrdem_Click()
     
 End Sub
 
-Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdOrdem_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Ordena os registros atuais da tabela"
 End Sub
 
@@ -1893,36 +1893,36 @@ Private Sub CmdExcluir_Click()
 
     On Error GoTo TrataErro
     
-    subDesabilitaBotoes
+    SubDesabilitaBotoes
     
     XLT_SQL = "SELECT * FROM Lancamentos WHERE " & _
-      " lanc_cd_Patrimonio = '" & adodc1.Recordset!patr_cd_patrimonio & "'" & _
+      " lanc_cd_Patrimonio = '" & Adodc1.Recordset!patr_cd_Patrimonio & "'" & _
       " AND (lanc_tx_Origem='PD' OR lanc_tx_Origem='PT' OR lanc_tx_Origem='PS')"
       
     SubQOpenRecordset XLO_VERIFICACAO, XLT_SQL, Estatico
     
     If Not XLO_VERIFICACAO.EOF Then
       MsgBox "Existem lançamentos de depreciação, transferência, descarte ou venda na Contabilidade para este patrimônio!", vbCritical, "ATENÇÃO"
-      subHabilitaBotoes
+      SubHabilitaBotoes
       Exit Sub
     End If
     
     If MsgBox("Todos os dados referentes a este Patrimonio serão perdidos. Confirma Remoção do Registro ?", vbCritical + vbYesNo, "CUIDADO") = vbNo Then
-      subHabilitaBotoes
+      SubHabilitaBotoes
       Exit Sub
     End If
     
     Me.MousePointer = vbHourglass
     
     Conexao.BeginTrans
-    Conexao.Execute "DELETE FROM Patrimonios WHERE patr_cd_patrimonio = '" & adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
+    Conexao.Execute "DELETE FROM Patrimonios WHERE patr_cd_patrimonio = '" & Adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
     Conexao.CommitTrans
 
     XLI_BOOKMARK = TDBGrid1.bookmark
-    FRM_Quantid = funOperacaoQuantid("-")
-    subrecarregadadosNV adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
-    If Not adodc1.Recordset.EOF Then
-      If XLI_BOOKMARK <= adodc1.Recordset.RecordCount Then
+    FRM_QUANTID = funOperacaoQuantid("-")
+    subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
+    If Not Adodc1.Recordset.EOF Then
+      If XLI_BOOKMARK <= Adodc1.Recordset.RecordCount Then
         TDBGrid1.bookmark = XLI_BOOKMARK
       Else
         TDBGrid1.bookmark = XLI_BOOKMARK - 1
@@ -1930,7 +1930,7 @@ Private Sub CmdExcluir_Click()
     End If
    
     cboLocalizar.Text = ""
-    subHabilitaBotoes
+    SubHabilitaBotoes
 
     TDBGrid1.SetFocus
     TelaCadPatrimonio.MousePointer = vbDefault
@@ -1941,7 +1941,7 @@ TrataErro:
     
 End Sub
 
-Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdExcluir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Remove da tabela o registro selecionado"
 End Sub
 Private Sub CmdInserir_Click()
@@ -1953,29 +1953,29 @@ Private Sub CmdInserir_Click()
     Me.MousePointer = vbHourglass
     XInserir = "I"
     Chave = -1
-    subDesabilitaBotoes
+    SubDesabilitaBotoes
     FrmCadPatrimonio.Show 1
     
     If xChave <> -1 Then
-      subrecarregadadosNV adodc1, FRM_Ordem, "patr_cd_patrimonio", "patr_cd_patrimonio", FRM_FiltroAtual
+      subrecarregadadosNV Adodc1, FRM_ORDEM, "patr_cd_patrimonio", "patr_cd_patrimonio", FRM_FILTROATUAL
       
       For XLI_CONT = 1 To FrmCadPatrimonio.QuantidadeInserida
-        FRM_Quantid = funOperacaoQuantid("+")
+        FRM_QUANTID = funOperacaoQuantid("+")
       Next
       
       MdiPrincipal.BarraStatus.Panels(3).Text = Str(TDBGrid1.ApproxCount) + "/" + Str(Quantid)
         
       cboLocalizar.BoundText = Chave
       If Not IsNull(cboLocalizar.SelectedItem) Then
-        adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+        Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
       End If
     End If
-    subHabilitaBotoes
+    SubHabilitaBotoes
     Me.MousePointer = vbDefault
 
 End Sub
 
-Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub CmdInserir_MouseMove(Button As Integer, Shift As Integer, x As Single, y As Single)
     MdiPrincipal.BarraStatus.Panels(1).Text = "Insere um novo registro na tabela"
 End Sub
 
@@ -2044,16 +2044,16 @@ Private Sub Form_Activate()
     
     subManutencaoJanelasAtivas "I", "TelaCadPatrimonio"
     
-    subHabilitaBotoes
+    SubHabilitaBotoes
     
-    If Not PrimeiraVez Then
+    If Not PRIMEIRAVEZ Then
       subTelaValoresGlobais "P"
     Else
       xQuantANT = Quantid
       xNumRegANT = Quantid
     End If
     
-    PrimeiraVez = False
+    PRIMEIRAVEZ = False
     
 End Sub
 
@@ -2067,7 +2067,7 @@ Private Sub Form_Load()
         
     'XGT_SQL = "SELECT *,(select cere_tx_descricao from centroResultados where cere_cd_pcr = p1.cere_cd_pcr) as cere_tx_descricao, (SELECT focl_tx_Fantasia FROM FornClientes WHERE focl_cd_FornCli = p1.focl_cd_FornCli) as focl_tx_fantasia FROM patrimonios p1 WHERE empr_cd_empresa = " & PCodEmpresa
     XGT_SQL = "SELECT * FROM conspatpatrimonio WHERE empr_cd_empresa = " & PCodEmpresa
-    subCarregaDadosNV adodc1, "Patrimonios", "patr_cd_patrimonio", _
+    subCarregaDadosNV Adodc1, "Patrimonios", "patr_cd_patrimonio", _
                         "patr_cd_patrimonio patr_tx_descricao", _
                         XGT_SQL
                         
@@ -2075,10 +2075,10 @@ Private Sub Form_Load()
     'se houver então filtra_especial = True
     filtra_especial = True
 
-    subHabilitaBotoes
+    SubHabilitaBotoes
     
     subTelaValoresGlobais "G"
-    PrimeiraVez = True
+    PRIMEIRAVEZ = True
 End Sub
 
 Private Sub Form_Unload(Cancel As Integer)
@@ -2091,25 +2091,25 @@ End Sub
 
 Private Sub TDBGrid1_DblClick()
    
-   If adodc1.Recordset.RecordCount <> 0 Then
+   If Adodc1.Recordset.RecordCount <> 0 Then
         CmdAlterar_Click
     End If
     
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
   
   cboLocalizar.Text = ""
   If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaCadPatrimonio
         subTelaValoresGlobais "P"
-        FunExecutaFiltro adodc1, Formulario, X
+        FunExecutaFiltro Adodc1, Formulario, x
         subTelaValoresGlobais "G"
     End If
     
-    subHabilitaBotoes
+    SubHabilitaBotoes
     
-    If FunTabelaVazia(adodc1) = True Then
+    If FunTabelaVazia(Adodc1) = True Then
        CmdAlterar.Enabled = False
        CmdExcluir.Enabled = False
        CmdOrdem.Enabled = False
@@ -2132,7 +2132,7 @@ End Sub
 Private Sub TDBGrid1_RowColChange(LastRow As Variant, ByVal LastCol As Integer)
     
     If Not (TDBGrid1.EOF) Then
-        If adodc1.Recordset.Fields("patr_tx_Deprecia") = "S" Then
+        If Adodc1.Recordset.Fields("patr_tx_Deprecia") = "S" Then
             CmdDepreciacao.Enabled = True
         Else
             CmdDepreciacao.Enabled = False
