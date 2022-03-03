@@ -657,7 +657,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(10)=   "Column(1).DividerColor=0"
       Splits(0)._ColumnProps(11)=   "Column(1)._WidthInPix=1085"
       Splits(0)._ColumnProps(12)=   "Column(1)._EditAlways=0"
-      Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=139793"
+      Splits(0)._ColumnProps(13)=   "Column(1)._ColStyle=2105873"
       Splits(0)._ColumnProps(14)=   "Column(1).Visible=0"
       Splits(0)._ColumnProps(15)=   "Column(1).WrapText=1"
       Splits(0)._ColumnProps(16)=   "Column(1).Order=2"
@@ -666,7 +666,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(19)=   "Column(2).DividerColor=0"
       Splits(0)._ColumnProps(20)=   "Column(2)._WidthInPix=4710"
       Splits(0)._ColumnProps(21)=   "Column(2)._EditAlways=0"
-      Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=139792"
+      Splits(0)._ColumnProps(22)=   "Column(2)._ColStyle=2105872"
       Splits(0)._ColumnProps(23)=   "Column(2).WrapText=1"
       Splits(0)._ColumnProps(24)=   "Column(2).Order=3"
       Splits(0)._ColumnProps(25)=   "Column(2)._MinWidth=-1"
@@ -674,21 +674,21 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(27)=   "Column(3).DividerColor=0"
       Splits(0)._ColumnProps(28)=   "Column(3)._WidthInPix=2831"
       Splits(0)._ColumnProps(29)=   "Column(3)._EditAlways=0"
-      Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=139792"
+      Splits(0)._ColumnProps(30)=   "Column(3)._ColStyle=2105872"
       Splits(0)._ColumnProps(31)=   "Column(3).WrapText=1"
       Splits(0)._ColumnProps(32)=   "Column(3).Order=4"
       Splits(0)._ColumnProps(33)=   "Column(4).Width=2355"
       Splits(0)._ColumnProps(34)=   "Column(4).DividerColor=0"
       Splits(0)._ColumnProps(35)=   "Column(4)._WidthInPix=2275"
       Splits(0)._ColumnProps(36)=   "Column(4)._EditAlways=0"
-      Splits(0)._ColumnProps(37)=   "Column(4)._ColStyle=139792"
+      Splits(0)._ColumnProps(37)=   "Column(4)._ColStyle=2105872"
       Splits(0)._ColumnProps(38)=   "Column(4).WrapText=1"
       Splits(0)._ColumnProps(39)=   "Column(4).Order=5"
       Splits(0)._ColumnProps(40)=   "Column(5).Width=2381"
       Splits(0)._ColumnProps(41)=   "Column(5).DividerColor=0"
       Splits(0)._ColumnProps(42)=   "Column(5)._WidthInPix=2302"
       Splits(0)._ColumnProps(43)=   "Column(5)._EditAlways=0"
-      Splits(0)._ColumnProps(44)=   "Column(5)._ColStyle=139792"
+      Splits(0)._ColumnProps(44)=   "Column(5)._ColStyle=2105872"
       Splits(0)._ColumnProps(45)=   "Column(5).WrapText=1"
       Splits(0)._ColumnProps(46)=   "Column(5).Order=6"
       Splits(0)._ColumnProps(47)=   "Column(5)._MinWidth=56550368"
@@ -696,7 +696,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(49)=   "Column(6).DividerColor=0"
       Splits(0)._ColumnProps(50)=   "Column(6)._WidthInPix=4471"
       Splits(0)._ColumnProps(51)=   "Column(6)._EditAlways=0"
-      Splits(0)._ColumnProps(52)=   "Column(6)._ColStyle=139792"
+      Splits(0)._ColumnProps(52)=   "Column(6)._ColStyle=2105872"
       Splits(0)._ColumnProps(53)=   "Column(6).WrapText=1"
       Splits(0)._ColumnProps(54)=   "Column(6).Order=7"
       Splits(0)._ColumnProps(55)=   "Column(6)._MinWidth=56549904"
@@ -704,98 +704,98 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(57)=   "Column(7).DividerColor=0"
       Splits(0)._ColumnProps(58)=   "Column(7)._WidthInPix=1402"
       Splits(0)._ColumnProps(59)=   "Column(7)._EditAlways=0"
-      Splits(0)._ColumnProps(60)=   "Column(7)._ColStyle=139792"
+      Splits(0)._ColumnProps(60)=   "Column(7)._ColStyle=2105872"
       Splits(0)._ColumnProps(61)=   "Column(7).WrapText=1"
       Splits(0)._ColumnProps(62)=   "Column(7).Order=8"
       Splits(0)._ColumnProps(63)=   "Column(8).Width=2593"
       Splits(0)._ColumnProps(64)=   "Column(8).DividerColor=0"
       Splits(0)._ColumnProps(65)=   "Column(8)._WidthInPix=2514"
       Splits(0)._ColumnProps(66)=   "Column(8)._EditAlways=0"
-      Splits(0)._ColumnProps(67)=   "Column(8)._ColStyle=131600"
+      Splits(0)._ColumnProps(67)=   "Column(8)._ColStyle=2097680"
       Splits(0)._ColumnProps(68)=   "Column(8).WrapText=1"
       Splits(0)._ColumnProps(69)=   "Column(8).Order=9"
       Splits(0)._ColumnProps(70)=   "Column(9).Width=2434"
       Splits(0)._ColumnProps(71)=   "Column(9).DividerColor=0"
       Splits(0)._ColumnProps(72)=   "Column(9)._WidthInPix=2355"
       Splits(0)._ColumnProps(73)=   "Column(9)._EditAlways=0"
-      Splits(0)._ColumnProps(74)=   "Column(9)._ColStyle=131600"
+      Splits(0)._ColumnProps(74)=   "Column(9)._ColStyle=2097680"
       Splits(0)._ColumnProps(75)=   "Column(9).WrapText=1"
       Splits(0)._ColumnProps(76)=   "Column(9).Order=10"
       Splits(0)._ColumnProps(77)=   "Column(10).Width=1217"
       Splits(0)._ColumnProps(78)=   "Column(10).DividerColor=0"
       Splits(0)._ColumnProps(79)=   "Column(10)._WidthInPix=1138"
       Splits(0)._ColumnProps(80)=   "Column(10)._EditAlways=0"
-      Splits(0)._ColumnProps(81)=   "Column(10)._ColStyle=131601"
+      Splits(0)._ColumnProps(81)=   "Column(10)._ColStyle=2097681"
       Splits(0)._ColumnProps(82)=   "Column(10).WrapText=1"
       Splits(0)._ColumnProps(83)=   "Column(10).Order=11"
       Splits(0)._ColumnProps(84)=   "Column(11).Width=1720"
       Splits(0)._ColumnProps(85)=   "Column(11).DividerColor=0"
       Splits(0)._ColumnProps(86)=   "Column(11)._WidthInPix=1640"
       Splits(0)._ColumnProps(87)=   "Column(11)._EditAlways=0"
-      Splits(0)._ColumnProps(88)=   "Column(11)._ColStyle=131600"
+      Splits(0)._ColumnProps(88)=   "Column(11)._ColStyle=2097680"
       Splits(0)._ColumnProps(89)=   "Column(11).WrapText=1"
       Splits(0)._ColumnProps(90)=   "Column(11).Order=12"
       Splits(0)._ColumnProps(91)=   "Column(12).Width=4419"
       Splits(0)._ColumnProps(92)=   "Column(12).DividerColor=0"
       Splits(0)._ColumnProps(93)=   "Column(12)._WidthInPix=4339"
       Splits(0)._ColumnProps(94)=   "Column(12)._EditAlways=0"
-      Splits(0)._ColumnProps(95)=   "Column(12)._ColStyle=131600"
+      Splits(0)._ColumnProps(95)=   "Column(12)._ColStyle=2097680"
       Splits(0)._ColumnProps(96)=   "Column(12).WrapText=1"
       Splits(0)._ColumnProps(97)=   "Column(12).Order=13"
       Splits(0)._ColumnProps(98)=   "Column(13).Width=2355"
       Splits(0)._ColumnProps(99)=   "Column(13).DividerColor=0"
       Splits(0)._ColumnProps(100)=   "Column(13)._WidthInPix=2275"
       Splits(0)._ColumnProps(101)=   "Column(13)._EditAlways=0"
-      Splits(0)._ColumnProps(102)=   "Column(13)._ColStyle=131600"
+      Splits(0)._ColumnProps(102)=   "Column(13)._ColStyle=2097680"
       Splits(0)._ColumnProps(103)=   "Column(13).WrapText=1"
       Splits(0)._ColumnProps(104)=   "Column(13).Order=14"
       Splits(0)._ColumnProps(105)=   "Column(14).Width=3519"
       Splits(0)._ColumnProps(106)=   "Column(14).DividerColor=0"
       Splits(0)._ColumnProps(107)=   "Column(14)._WidthInPix=3440"
       Splits(0)._ColumnProps(108)=   "Column(14)._EditAlways=0"
-      Splits(0)._ColumnProps(109)=   "Column(14)._ColStyle=131600"
+      Splits(0)._ColumnProps(109)=   "Column(14)._ColStyle=2097680"
       Splits(0)._ColumnProps(110)=   "Column(14).WrapText=1"
       Splits(0)._ColumnProps(111)=   "Column(14).Order=15"
       Splits(0)._ColumnProps(112)=   "Column(15).Width=3493"
       Splits(0)._ColumnProps(113)=   "Column(15).DividerColor=0"
       Splits(0)._ColumnProps(114)=   "Column(15)._WidthInPix=3413"
       Splits(0)._ColumnProps(115)=   "Column(15)._EditAlways=0"
-      Splits(0)._ColumnProps(116)=   "Column(15)._ColStyle=131600"
+      Splits(0)._ColumnProps(116)=   "Column(15)._ColStyle=2097680"
       Splits(0)._ColumnProps(117)=   "Column(15).WrapText=1"
       Splits(0)._ColumnProps(118)=   "Column(15).Order=16"
       Splits(0)._ColumnProps(119)=   "Column(16).Width=4948"
       Splits(0)._ColumnProps(120)=   "Column(16).DividerColor=0"
       Splits(0)._ColumnProps(121)=   "Column(16)._WidthInPix=4868"
       Splits(0)._ColumnProps(122)=   "Column(16)._EditAlways=0"
-      Splits(0)._ColumnProps(123)=   "Column(16)._ColStyle=131600"
+      Splits(0)._ColumnProps(123)=   "Column(16)._ColStyle=2097680"
       Splits(0)._ColumnProps(124)=   "Column(16).WrapText=1"
       Splits(0)._ColumnProps(125)=   "Column(16).Order=17"
       Splits(0)._ColumnProps(126)=   "Column(17).Width=4921"
       Splits(0)._ColumnProps(127)=   "Column(17).DividerColor=0"
       Splits(0)._ColumnProps(128)=   "Column(17)._WidthInPix=4842"
       Splits(0)._ColumnProps(129)=   "Column(17)._EditAlways=0"
-      Splits(0)._ColumnProps(130)=   "Column(17)._ColStyle=131600"
+      Splits(0)._ColumnProps(130)=   "Column(17)._ColStyle=2097680"
       Splits(0)._ColumnProps(131)=   "Column(17).WrapText=1"
       Splits(0)._ColumnProps(132)=   "Column(17).Order=18"
       Splits(0)._ColumnProps(133)=   "Column(18).Width=4895"
       Splits(0)._ColumnProps(134)=   "Column(18).DividerColor=0"
       Splits(0)._ColumnProps(135)=   "Column(18)._WidthInPix=4815"
       Splits(0)._ColumnProps(136)=   "Column(18)._EditAlways=0"
-      Splits(0)._ColumnProps(137)=   "Column(18)._ColStyle=131600"
+      Splits(0)._ColumnProps(137)=   "Column(18)._ColStyle=2097680"
       Splits(0)._ColumnProps(138)=   "Column(18).WrapText=1"
       Splits(0)._ColumnProps(139)=   "Column(18).Order=19"
       Splits(0)._ColumnProps(140)=   "Column(19).Width=6535"
       Splits(0)._ColumnProps(141)=   "Column(19).DividerColor=0"
       Splits(0)._ColumnProps(142)=   "Column(19)._WidthInPix=6456"
       Splits(0)._ColumnProps(143)=   "Column(19)._EditAlways=0"
-      Splits(0)._ColumnProps(144)=   "Column(19)._ColStyle=131600"
+      Splits(0)._ColumnProps(144)=   "Column(19)._ColStyle=2097680"
       Splits(0)._ColumnProps(145)=   "Column(19).WrapText=1"
       Splits(0)._ColumnProps(146)=   "Column(19).Order=20"
       Splits(0)._ColumnProps(147)=   "Column(20).Width=2090"
       Splits(0)._ColumnProps(148)=   "Column(20).DividerColor=0"
       Splits(0)._ColumnProps(149)=   "Column(20)._WidthInPix=2011"
       Splits(0)._ColumnProps(150)=   "Column(20)._EditAlways=0"
-      Splits(0)._ColumnProps(151)=   "Column(20)._ColStyle=131600"
+      Splits(0)._ColumnProps(151)=   "Column(20)._ColStyle=2097680"
       Splits(0)._ColumnProps(152)=   "Column(20).WrapText=1"
       Splits(0)._ColumnProps(153)=   "Column(20).Order=21"
       Splits(0)._ColumnProps(154)=   "Column(21).Width=2725"
@@ -803,7 +803,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(156)=   "Column(21)._WidthInPix=2646"
       Splits(0)._ColumnProps(157)=   "Column(21)._EditAlways=0"
       Splits(0)._ColumnProps(158)=   "Column(21).AllowSizing=0"
-      Splits(0)._ColumnProps(159)=   "Column(21)._ColStyle=131600"
+      Splits(0)._ColumnProps(159)=   "Column(21)._ColStyle=2097680"
       Splits(0)._ColumnProps(160)=   "Column(21).Visible=0"
       Splits(0)._ColumnProps(161)=   "Column(21).WrapText=1"
       Splits(0)._ColumnProps(162)=   "Column(21).Order=22"
@@ -811,14 +811,14 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(164)=   "Column(22).DividerColor=0"
       Splits(0)._ColumnProps(165)=   "Column(22)._WidthInPix=2381"
       Splits(0)._ColumnProps(166)=   "Column(22)._EditAlways=0"
-      Splits(0)._ColumnProps(167)=   "Column(22)._ColStyle=131601"
+      Splits(0)._ColumnProps(167)=   "Column(22)._ColStyle=2097681"
       Splits(0)._ColumnProps(168)=   "Column(22).WrapText=1"
       Splits(0)._ColumnProps(169)=   "Column(22).Order=23"
       Splits(0)._ColumnProps(170)=   "Column(23).Width=2725"
       Splits(0)._ColumnProps(171)=   "Column(23).DividerColor=0"
       Splits(0)._ColumnProps(172)=   "Column(23)._WidthInPix=2646"
       Splits(0)._ColumnProps(173)=   "Column(23)._EditAlways=0"
-      Splits(0)._ColumnProps(174)=   "Column(23)._ColStyle=131601"
+      Splits(0)._ColumnProps(174)=   "Column(23)._ColStyle=2097681"
       Splits(0)._ColumnProps(175)=   "Column(23).Visible=0"
       Splits(0)._ColumnProps(176)=   "Column(23).WrapText=1"
       Splits(0)._ColumnProps(177)=   "Column(23).Order=24"
@@ -826,7 +826,7 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(179)=   "Column(24).DividerColor=0"
       Splits(0)._ColumnProps(180)=   "Column(24)._WidthInPix=794"
       Splits(0)._ColumnProps(181)=   "Column(24)._EditAlways=0"
-      Splits(0)._ColumnProps(182)=   "Column(24)._ColStyle=131600"
+      Splits(0)._ColumnProps(182)=   "Column(24)._ColStyle=2097680"
       Splits(0)._ColumnProps(183)=   "Column(24).Visible=0"
       Splits(0)._ColumnProps(184)=   "Column(24).WrapText=1"
       Splits(0)._ColumnProps(185)=   "Column(24).Order=25"
@@ -834,28 +834,28 @@ Begin VB.Form TelaFornecedores
       Splits(0)._ColumnProps(187)=   "Column(25).DividerColor=0"
       Splits(0)._ColumnProps(188)=   "Column(25)._WidthInPix=2566"
       Splits(0)._ColumnProps(189)=   "Column(25)._EditAlways=0"
-      Splits(0)._ColumnProps(190)=   "Column(25)._ColStyle=131601"
+      Splits(0)._ColumnProps(190)=   "Column(25)._ColStyle=2097681"
       Splits(0)._ColumnProps(191)=   "Column(25).WrapText=1"
       Splits(0)._ColumnProps(192)=   "Column(25).Order=26"
       Splits(0)._ColumnProps(193)=   "Column(26).Width=1508"
       Splits(0)._ColumnProps(194)=   "Column(26).DividerColor=0"
       Splits(0)._ColumnProps(195)=   "Column(26)._WidthInPix=1429"
       Splits(0)._ColumnProps(196)=   "Column(26)._EditAlways=0"
-      Splits(0)._ColumnProps(197)=   "Column(26)._ColStyle=131601"
+      Splits(0)._ColumnProps(197)=   "Column(26)._ColStyle=2097681"
       Splits(0)._ColumnProps(198)=   "Column(26).WrapText=1"
       Splits(0)._ColumnProps(199)=   "Column(26).Order=27"
       Splits(0)._ColumnProps(200)=   "Column(27).Width=1773"
       Splits(0)._ColumnProps(201)=   "Column(27).DividerColor=0"
       Splits(0)._ColumnProps(202)=   "Column(27)._WidthInPix=1693"
       Splits(0)._ColumnProps(203)=   "Column(27)._EditAlways=0"
-      Splits(0)._ColumnProps(204)=   "Column(27)._ColStyle=139793"
+      Splits(0)._ColumnProps(204)=   "Column(27)._ColStyle=2105873"
       Splits(0)._ColumnProps(205)=   "Column(27).WrapText=1"
       Splits(0)._ColumnProps(206)=   "Column(27).Order=28"
       Splits(0)._ColumnProps(207)=   "Column(28).Width=714"
       Splits(0)._ColumnProps(208)=   "Column(28).DividerColor=0"
       Splits(0)._ColumnProps(209)=   "Column(28)._WidthInPix=635"
       Splits(0)._ColumnProps(210)=   "Column(28)._EditAlways=0"
-      Splits(0)._ColumnProps(211)=   "Column(28)._ColStyle=131601"
+      Splits(0)._ColumnProps(211)=   "Column(28)._ColStyle=2097681"
       Splits(0)._ColumnProps(212)=   "Column(28).WrapText=1"
       Splits(0)._ColumnProps(213)=   "Column(28).Order=29"
       Splits.Count    =   1
@@ -1415,89 +1415,89 @@ Attribute VB_Exposed = False
 Option Explicit
 '*****************************************************************************************
 'Variaveis que guardarão valores específicos de cada formulário
-Dim PrimeiraVez As Boolean
+Dim PRIMEIRAVEZ As Boolean
 
-Dim FRM_ContFil As Integer ' Contador que armazena o número de filtros ativos
-Dim FRM_Ordem As String ' Nome do Campo que tem a chave da Tabela ativa
-Dim FRM_Campos_Obrig As String ' Lista dos campos que são obrigatórios na tabela
-Dim FRM_TipoVar As String ' Tipo do campo a ser filtrado
-Dim FRM_FiltroOrig As String ' Indica os filtros determinados pelo próprio sistema
-Dim FRM_FiltroAtual As String ' Indica o filtro atual da tabela corrente
-Dim FRM_filtra_especial As Integer ' Indica se a tabela utilizada possui filtros pré-definidos pelo sistema em FiltroOrig
-Dim FRM_Tem_Filtro As Boolean ' Informa se já foi relizado um filtro na tabela pelo usuário
-Dim FRM_ConTelaOrdem As Integer ' Indica o número de chaves utilizados para ordenação
-Dim FRM_Quantid As Long  ' Quantidade de registros da tabela
-Dim FRM_Filtrou As Boolean ' Informa se Algum campo foi filtrado
-Dim FRM_Ordens() As Integer    ' Vetor que mantem a ordem dos campos
-Dim FRM_Filtros() As String ' Array para armazenar os Filtros da Tabela
+Dim FRM_CONTFIL As Integer ' Contador que armazena o número de filtros ativos
+Dim FRM_ORDEM As String ' Nome do Campo que tem a chave da Tabela ativa
+Dim FRM_CAMPOS_OBRIG As String ' Lista dos campos que são obrigatórios na tabela
+Dim FRM_TIPOVAR As String ' Tipo do campo a ser filtrado
+Dim FRM_FILTROORIG As String ' Indica os filtros determinados pelo próprio sistema
+Dim FRM_FILTROATUAL As String ' Indica o filtro atual da tabela corrente
+Dim FRM_FILTRA_ESPECIAL As Integer ' Indica se a tabela utilizada possui filtros pré-definidos pelo sistema em FiltroOrig
+Dim FRM_TEM_FILTRO As Boolean ' Informa se já foi relizado um filtro na tabela pelo usuário
+Dim FRM_CONTELAORDEM As Integer ' Indica o número de chaves utilizados para ordenação
+Dim FRM_QUANTID As Long  ' Quantidade de registros da tabela
+Dim FRM_FILTROU As Boolean ' Informa se Algum campo foi filtrado
+Dim FRM_ORDENS() As Integer    ' Vetor que mantem a ordem dos campos
+Dim FRM_FILTROS() As String ' Array para armazenar os Filtros da Tabela
 
-Dim FRM_BarraFerramentasPressionada As Boolean
-Dim FRM_VariasVezes As Boolean    'Indica se vai executar a insercao na TelaPadrao varias ou uma vez
-Dim FRM_XInserir As String        'Flag para identificar se entrou na rotina para inserir ou alterar ('I'Inserir, 'A'Alterar, 'C'Consultar)
-Dim FRM_XOrigem As String         'Identifica a origem (que formulario) chamou o formulário ativo
+Dim FRM_BARRAFERRAMENTASPRESSIONADA As Boolean
+Dim FRM_VARIASVEZES As Boolean    'Indica se vai executar a insercao na TelaPadrao varias ou uma vez
+Dim FRM_XINSERIR As String        'Flag para identificar se entrou na rotina para inserir ou alterar ('I'Inserir, 'A'Alterar, 'C'Consultar)
+Dim FRM_XORIGEM As String         'Identifica a origem (que formulario) chamou o formulário ativo
 Dim XLD_TOTALID As String         'Total IDs
-Dim FRM_SQLAtivo As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
+Dim FRM_SQLATIVO As String        'Atualizar o SQL Ativo após modificações de filtro e ordem
 Sub TelaValoresGlobais(GuardaOUPegaValores As String)
     Dim Count As Integer, Count2 As Integer
     If GuardaOUPegaValores = "G" Then 'Guardando variáveis de definição da tela
-        FRM_ContFil = ContFil
-        FRM_Ordem = Ordem
-        FRM_Campos_Obrig = Campos_Obrig
-        FRM_TipoVar = TipoVar
-        FRM_FiltroOrig = FiltroOrig
-        FRM_FiltroAtual = FiltroAtual
-        FRM_filtra_especial = filtra_especial
-        FRM_Tem_Filtro = Tem_Filtro
-        FRM_ConTelaOrdem = ConTelaOrdem
-        FRM_Quantid = Quantid
-        FRM_Filtrou = Filtrou
-        FRM_BarraFerramentasPressionada = BarraFerramentasPressionada
-        FRM_VariasVezes = VariasVezes
-        FRM_XInserir = XInserir
-        FRM_XOrigem = XOrigem
-        FRM_SQLAtivo = SQLAtivo
+        FRM_CONTFIL = ContFil
+        FRM_ORDEM = Ordem
+        FRM_CAMPOS_OBRIG = Campos_Obrig
+        FRM_TIPOVAR = TipoVar
+        FRM_FILTROORIG = FiltroOrig
+        FRM_FILTROATUAL = FiltroAtual
+        FRM_FILTRA_ESPECIAL = filtra_especial
+        FRM_TEM_FILTRO = Tem_Filtro
+        FRM_CONTELAORDEM = ConTelaOrdem
+        FRM_QUANTID = Quantid
+        FRM_FILTROU = Filtrou
+        FRM_BARRAFERRAMENTASPRESSIONADA = BarraFerramentasPressionada
+        FRM_VARIASVEZES = VariasVezes
+        FRM_XINSERIR = XInserir
+        FRM_XORIGEM = XOrigem
+        FRM_SQLATIVO = SQLAtivo
         xLocalCampo = Ordem
         xLocalDescricao = xLocalDescricao
         
-        ReDim FRM_Filtros(UBound(Filtros, 1), UBound(Filtros, 2))
-        ReDim FRM_Ordens(UBound(Ordens, 1)) As Integer
+        ReDim FRM_FILTROS(UBound(Filtros, 1), UBound(Filtros, 2))
+        ReDim FRM_ORDENS(UBound(Ordens, 1)) As Integer
         
         For Count = LBound(Filtros, 1) To UBound(Filtros, 1)
             For Count2 = LBound(Filtros, 2) To UBound(Filtros, 2)
-                FRM_Filtros(Count, Count2) = Filtros(Count, Count2)
+                FRM_FILTROS(Count, Count2) = Filtros(Count, Count2)
             Next Count2
         Next Count
         For Count = LBound(Ordens) To UBound(Ordens)
-            FRM_Ordens(Count) = Ordens(Count)
+            FRM_ORDENS(Count) = Ordens(Count)
         Next Count
     ElseIf GuardaOUPegaValores = "P" Then  'Regravando os valores relativos a tela atual variáveis de definição da tela
-        ContFil = FRM_ContFil
-        Ordem = FRM_Ordem
-        Campos_Obrig = FRM_Campos_Obrig
-        TipoVar = FRM_TipoVar
-        FiltroOrig = FRM_FiltroOrig
-        FiltroAtual = FRM_FiltroAtual
-        filtra_especial = FRM_filtra_especial
-        Tem_Filtro = FRM_Tem_Filtro
-        ConTelaOrdem = FRM_ConTelaOrdem
-        Quantid = FRM_Quantid
-        Filtrou = FRM_Filtrou
-        BarraFerramentasPressionada = FRM_BarraFerramentasPressionada
-        VariasVezes = FRM_VariasVezes
-        XInserir = FRM_XInserir
-        XOrigem = FRM_XOrigem
-        SQLAtivo = FRM_SQLAtivo
+        ContFil = FRM_CONTFIL
+        Ordem = FRM_ORDEM
+        Campos_Obrig = FRM_CAMPOS_OBRIG
+        TipoVar = FRM_TIPOVAR
+        FiltroOrig = FRM_FILTROORIG
+        FiltroAtual = FRM_FILTROATUAL
+        filtra_especial = FRM_FILTRA_ESPECIAL
+        Tem_Filtro = FRM_TEM_FILTRO
+        ConTelaOrdem = FRM_CONTELAORDEM
+        Quantid = FRM_QUANTID
+        Filtrou = FRM_FILTROU
+        BarraFerramentasPressionada = FRM_BARRAFERRAMENTASPRESSIONADA
+        VariasVezes = FRM_VARIASVEZES
+        XInserir = FRM_XINSERIR
+        XOrigem = FRM_XORIGEM
+        SQLAtivo = FRM_SQLATIVO
 
-        ReDim Filtros(UBound(FRM_Filtros, 1), UBound(FRM_Filtros, 2))
-        ReDim Ordens(UBound(FRM_Ordens, 1))
+        ReDim Filtros(UBound(FRM_FILTROS, 1), UBound(FRM_FILTROS, 2))
+        ReDim Ordens(UBound(FRM_ORDENS, 1))
         
-        For Count = LBound(FRM_Filtros, 1) To UBound(FRM_Filtros, 1)
-            For Count2 = LBound(FRM_Filtros, 2) To UBound(FRM_Filtros, 2)
-                Filtros(Count, Count2) = FRM_Filtros(Count, Count2)
+        For Count = LBound(FRM_FILTROS, 1) To UBound(FRM_FILTROS, 1)
+            For Count2 = LBound(FRM_FILTROS, 2) To UBound(FRM_FILTROS, 2)
+                Filtros(Count, Count2) = FRM_FILTROS(Count, Count2)
             Next Count2
         Next Count
-        For Count = LBound(FRM_Ordens) To UBound(FRM_Ordens)
-            Ordens(Count) = FRM_Ordens(Count)
+        For Count = LBound(FRM_ORDENS) To UBound(FRM_ORDENS)
+            Ordens(Count) = FRM_ORDENS(Count)
         Next Count
     End If
 End Sub
@@ -1505,7 +1505,7 @@ Private Sub HabilitaBotoes()
 
     'Objetivo: Habilita os Botões da Tela
     CmdInserir.Enabled = True
-    If Not FunTabelaVazia(Adodc1) Then
+    If Not FunTabelaVazia(adodc1) Then
         CmdAlterar.Enabled = True
         CmdExcluir.Enabled = True
         CmdImprimir.Enabled = True
@@ -1548,7 +1548,7 @@ Private Sub Botao_Fil_Click()
 
     If Filtrou = True Then
         Fil = ContFil
-        subrecarregadadosNV Adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+        subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
         ContFil = Fil
     End If
     
@@ -1559,7 +1559,7 @@ End Sub
 
 Private Sub cboLocalizar_Change()
     If cboLocalizar.BoundText <> "" Then
-        Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
+        adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
     End If
 End Sub
 
@@ -1569,9 +1569,9 @@ End Sub
 
 Private Sub CARREGAGRID()
     If ChkListarFornColaborador.Value = 1 Then
-        subCarregaDadosNV Adodc1, "", "focl_tx_fantasia", "", "SELECT focl_cd_FornCli, focl_tx_Fantasia, focl_tx_RazaoSocial, focl_tx_CgcCpf, focl_tx_Fone, focl_tx_Fax, focl_tx_Endereco, focl_nr_Porta, focl_tx_Bairro, focl_tx_Cidade, focl_tx_Estado, focl_tx_Cep, focl_tx_EMail, contarecdesp, contaprovadiant, cere_tx_Descricao, focl_tx_TipoPag, Qualificacoes, focl_tx_SuperSimples, focl_tx_fornecedorcritico, focl_dt_pesquisaUltimaQualificacao FROM ConsGENFornCli LEFT JOIN vetorh.dbo.r034fun ON dbo.fcn_putzero(r034fun.numcpf,11) = dbo.OnlyNumbers(ConsGENFornCli.focl_tx_CgcCpf) WHERE focl_tx_tipo = '" & Pessoa & "' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null)) AND r034fun.numcpf IS NULL "
+        subCarregaDadosNV adodc1, "", "focl_tx_fantasia", "", "SELECT focl_cd_FornCli, focl_tx_Fantasia, focl_tx_RazaoSocial, focl_tx_CgcCpf, focl_tx_Fone, focl_tx_Fax, focl_tx_Endereco, focl_nr_Porta, focl_tx_Bairro, focl_tx_Cidade, focl_tx_Estado, focl_tx_Cep, focl_tx_EMail, contarecdesp, contaprovadiant, cere_tx_Descricao, focl_tx_TipoPag, Qualificacoes, focl_tx_SuperSimples, focl_tx_fornecedorcritico, focl_dt_pesquisaUltimaQualificacao FROM ConsGENFornCli LEFT JOIN vetorh.dbo.r034fun ON dbo.fcn_putzero(r034fun.numcpf,11) = dbo.OnlyNumbers(ConsGENFornCli.focl_tx_CgcCpf) WHERE focl_tx_tipo = '" & Pessoa & "' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null)) AND r034fun.numcpf IS NULL "
     Else
-        subCarregaDadosNV Adodc1, "", "focl_tx_fantasia", "", "SELECT * FROM ConsGENFornCli WHERE focl_tx_tipo = '" & Pessoa & "' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null))"
+        subCarregaDadosNV adodc1, "", "focl_tx_fantasia", "", "SELECT * FROM ConsGENFornCli WHERE focl_tx_tipo = '" & Pessoa & "' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null))"
     End If
 End Sub
 
@@ -1586,15 +1586,15 @@ Private Sub CmdAlterar_Click()
         End If
     End If
     
-    Chave = Adodc1.Recordset.Fields("focl_cd_forncli")
+    Chave = adodc1.Recordset.Fields("focl_cd_forncli")
 '    ChaveBanco = Adodc1.Recordset.Fields("banc_cd_codigo")
     XInserir = "A"
-    xChave = Adodc1.Recordset.Bookmark
+    xChave = adodc1.Recordset.bookmark
     DesabilitaBotoes
     FrmFornecedores.Show 1
-    subrecarregadadosNV Adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+    subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
     cboLocalizar.BoundText = Chave
-    If Not IsNull(cboLocalizar.SelectedItem) Then Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
+    If Not IsNull(cboLocalizar.SelectedItem) Then adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
     HabilitaBotoes
 End Sub
 
@@ -1605,7 +1605,7 @@ Private Sub CmdAlterarCnpj_Click()
   PanAlterarCnpj.Top = (TDBGrid1.Height - PanAlterarCnpj.Height) / 2
   TDBGrid1.Enabled = False
   PanAlterarCnpj.Visible = True
-  LblCnpjCpf.Caption = Adodc1.Recordset!focl_tx_CgcCpf
+  LblCnpjCpf.Caption = adodc1.Recordset!focl_tx_CgcCpf
   MskCnpjCpf.PromptInclude = False
   MskCnpjCpf.Text = ""
   MskCnpjCpf.PromptInclude = True
@@ -1675,11 +1675,11 @@ Private Sub CmdConfirmar_Click()
     Set XLO_CODIGO = Nothing
     
     Conexao.Execute "UPDATE FornClientes SET focl_tx_CgcCpf='" & MskCnpjCpf.Text & "'" & _
-      " WHERE focl_tx_CgcCpf='" & Adodc1.Recordset!focl_tx_CgcCpf & "'"
+      " WHERE focl_tx_CgcCpf='" & adodc1.Recordset!focl_tx_CgcCpf & "'"
   End If
   
   Conexao.CommitTrans
-  Adodc1.Recordset.Requery adCmdText
+  adodc1.Recordset.Requery adCmdText
   
   'Call CmdRetornar_Click
   
@@ -1708,7 +1708,7 @@ Private Sub CmdExcluir_Click()
     
     Houve_Erro = False
     
-    Posicao = Adodc1.Recordset.Bookmark
+    Posicao = adodc1.Recordset.bookmark
         
     DesabilitaBotoes
    
@@ -1719,11 +1719,11 @@ Private Sub CmdExcluir_Click()
         'QDelete Data1
         Conexao.BeginTrans
       
-        SubQOpenRecordset ResReg, "SELECT * FROM NotasFiscais WHERE focl_cd_forncli =" & Adodc1.Recordset.Fields("focl_cd_forncli") & " and empr_cd_empresa =" & PCodEmpresa, Estatico
+        SubQOpenRecordset ResReg, "SELECT * FROM NotasFiscais WHERE focl_cd_forncli =" & adodc1.Recordset.Fields("focl_cd_forncli") & " and empr_cd_empresa =" & PCodEmpresa, Estatico
         If ResReg.EOF Then
            ResReg.Close
            'Verificar se esse Fornecedor existe para outra empresa
-           SubQOpenRecordset ResReg, "SELECT * FROM PlcCustoForncli WHERE focl_cd_forncli =" & Adodc1.Recordset.Fields("focl_cd_forncli") & " and empr_cd_empresa <>" & PCodEmpresa, Estatico
+           SubQOpenRecordset ResReg, "SELECT * FROM PlcCustoForncli WHERE focl_cd_forncli =" & adodc1.Recordset.Fields("focl_cd_forncli") & " and empr_cd_empresa <>" & PCodEmpresa, Estatico
            If Not ResReg.EOF Then
                 Dim XContaRecDesp As String, XContaCusto As String
                 Dim XContaProvAdiant As String, XPcr As String
@@ -1741,7 +1741,7 @@ Private Sub CmdExcluir_Click()
                          " plco_cd_ContaCusto = " & FunNuloBanco(XContaCusto) & "," & _
                          " plco_cd_contaprovadiant = " & FunNuloBanco(XContaProvAdiant) & "," & _
                          " cere_cd_pcr = " & FunNuloBanco(XPcr) & "" & _
-                         " WHERE focl_cd_forncli = " & Adodc1.Recordset.Fields("focl_cd_forncli") & " and empr_cd_empresa =" & PCodEmpresa
+                         " WHERE focl_cd_forncli = " & adodc1.Recordset.Fields("focl_cd_forncli") & " and empr_cd_empresa =" & PCodEmpresa
                 Conexao.Execute Sql
    
                 If FornClie = "F" Then
@@ -1752,15 +1752,15 @@ Private Sub CmdExcluir_Click()
                     opcao = MsgBox("Apenas as Contas Contábeis e o Centro de Custo foram excluídos, pois o Cliente está sendo utilizado por outra empresa. Deseja excluir, permanentemente, o Cliente ?", 273, "CUIDADO")
                 End If
                 If opcao = 1 Then  'Confirma exclusão
-                    Conexao.Execute "DELETE FROM PlCCustoFornCli WHERE focl_cd_forncli =" & Adodc1.Recordset.Fields("focl_cd_forncli")
-                    Conexao.Execute "DELETE FROM FornClientes Where focl_cd_forncli=" & Adodc1.Recordset.Fields("focl_cd_forncli")
-                    Conexao.Execute "DELETE FROM FornCliente_RamosAtividades WHERE focl_cd_forncli = " & Adodc1.Recordset.Fields("focl_cd_forncli")
+                    Conexao.Execute "DELETE FROM PlCCustoFornCli WHERE focl_cd_forncli =" & adodc1.Recordset.Fields("focl_cd_forncli")
+                    Conexao.Execute "DELETE FROM FornClientes Where focl_cd_forncli=" & adodc1.Recordset.Fields("focl_cd_forncli")
+                    Conexao.Execute "DELETE FROM FornCliente_RamosAtividades WHERE focl_cd_forncli = " & adodc1.Recordset.Fields("focl_cd_forncli")
                 End If
             Else
                 'Se não existir apaga os registros da tabela de relacionamento PlCCustoFornCli e apaga o registo da tabela FornClientes
-                Conexao.Execute "DELETE FROM PlCCustoFornCli WHERE focl_cd_forncli =" & Adodc1.Recordset.Fields("focl_cd_forncli")
-                Conexao.Execute "DELETE FROM FornClientes Where focl_cd_forncli=" & Adodc1.Recordset.Fields("focl_cd_forncli")
-                Conexao.Execute "DELETE FROM FornCliente_RamosAtividades WHERE focl_cd_forncli = " & Adodc1.Recordset.Fields("focl_cd_forncli")
+                Conexao.Execute "DELETE FROM PlCCustoFornCli WHERE focl_cd_forncli =" & adodc1.Recordset.Fields("focl_cd_forncli")
+                Conexao.Execute "DELETE FROM FornClientes Where focl_cd_forncli=" & adodc1.Recordset.Fields("focl_cd_forncli")
+                Conexao.Execute "DELETE FROM FornCliente_RamosAtividades WHERE focl_cd_forncli = " & adodc1.Recordset.Fields("focl_cd_forncli")
             End If
             ResReg.Close
             Set ResReg = Nothing
@@ -1776,21 +1776,21 @@ Private Sub CmdExcluir_Click()
 
       Conexao.CommitTrans
       If Houve_Erro = False Then
-         FRM_Quantid = funOperacaoQuantid("-")
-         subrecarregadadosNV Adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+         FRM_QUANTID = funOperacaoQuantid("-")
+         subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
       End If
     End If
     
     cboLocalizar.Text = ""
     TDBGrid1.SetFocus
-    Adodc1.Refresh
+    adodc1.Refresh
     HabilitaBotoes
     TDBGrid1.Refresh
     TDBGrid1.Col = 0
         
     'Posicionando o cursor na linha anterior - Lucas Santiago 22.01.09
     If Posicao > 1 Then
-        Adodc1.Recordset.Bookmark = Posicao - 1
+        adodc1.Recordset.bookmark = Posicao - 1
     End If
     
     Exit Sub
@@ -1802,7 +1802,8 @@ RotuloErro:
 End Sub
 
 Private Sub cmdExpDominio_Click()
-    TelaExpFornecedoresDominio.Show
+    ' Erro, chamada para tela inexistente
+    ' TelaExpFornecedoresDominio.Show
 End Sub
 
 Private Sub cmdExport_Click()
@@ -1871,7 +1872,7 @@ Private Sub cmdExport_Click()
           
     Screen.MousePointer = vbDefault
     
-    MsgBox "Total exportado: " & Adodc1.Recordset.RecordCount & " registros", vbInformation, "Informação"
+    MsgBox "Total exportado: " & adodc1.Recordset.RecordCount & " registros", vbInformation, "Informação"
 
 End Sub
 
@@ -1881,7 +1882,7 @@ PanBotoes.Enabled = False
   PanMostraImóveis.Top = (TDBGrid1.Height - PanMostraImóveis.Height) / 2
   TDBGrid1.Enabled = False
   PanMostraImóveis.Visible = True
-  Chave = Adodc1.Recordset.Fields("focl_cd_FornCli")
+  Chave = adodc1.Recordset.Fields("focl_cd_FornCli")
   
 subCarregaDadosNV Adodc2, "", "focl_tx_fantasia", "", "select CASE WHEN dbo.Contratos.cont_tx_Status  =  'A' THEN 'ATIVO' WHEN dbo.Contratos.cont_tx_Status  =  'I' THEN 'INATIVO' WHEN dbo.Contratos.cont_tx_Status  =  'R' THEN 'RESERVADO' WHEN dbo.Contratos.cont_tx_Status  =  'C' THEN 'CEDIDO' END AS Status ,* from FornClientes inner join Contratos on FornClientes.focl_cd_FornCli = Contratos .focl_cd_FornCli inner join Empreendimentos on Contratos.empd_cd_Empreendimento = Empreendimentos.empd_cd_Empreendimento where FornClientes.focl_cd_FornCli =" & Chave
         
@@ -1895,7 +1896,7 @@ subCarregaDadosNV Adodc2, "", "focl_tx_fantasia", "", "select CASE WHEN dbo.Cont
     'HabilitaBotoes
 End Sub
 
-Private Sub CmdImprimir_Click()
+Private Sub cmdImprimir_Click()
     DesabilitaBotoes
     If FornClie = "F" Then
         If Pessoa = "F" Then
@@ -1933,10 +1934,10 @@ Private Sub CmdInserir_Click()
     DesabilitaBotoes
     FrmFornecedores.Show 1
     If Chave <> -1 Then
-        FRM_Quantid = funOperacaoQuantid("+")
-        subrecarregadadosNV Adodc1, "", FRM_Ordem, "", FRM_FiltroAtual
+        FRM_QUANTID = funOperacaoQuantid("+")
+        subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
         cboLocalizar.BoundText = Chave
-        If Not IsNull(cboLocalizar.SelectedItem) Then Adodc1.Recordset.Bookmark = cboLocalizar.SelectedItem
+        If Not IsNull(cboLocalizar.SelectedItem) Then adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
     End If
     HabilitaBotoes
 End Sub
@@ -1988,23 +1989,23 @@ Private Sub CmdSair_Click()
 End Sub
 
 Private Sub TDBGrid1_DblClick()
-    If Adodc1.Recordset.RecordCount <> 0 Then
+    If adodc1.Recordset.RecordCount <> 0 Then
         CmdAlterar_Click
     End If
 End Sub
 
-Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, Bookmark As Variant, ByVal RowStyle As TrueOleDBGrid70.StyleDisp)
+Private Sub TDBGrid1_FetchRowStyle(ByVal Split As Integer, bookmark As Variant, ByVal RowStyle As TrueOleDBGrid70.StyleDisp)
 '    If TDBGrid1.Columns("CONTRATO").CellText(Bookmark) <> "" Then
 '        RowStyle.ForeColor = vbBlue
 '    End If
 End Sub
 
-Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
+Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y As Single)
     cboLocalizar.Text = ""
     If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaFornecedores
         TelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, X
+        FunExecutaFiltro adodc1, Formulario, x
         TelaValoresGlobais "G"
     End If
     
@@ -2012,13 +2013,13 @@ Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, X As Single, Y
     
 End Sub
 Private Sub Form_Activate()
-    Adodc1.Refresh
+    adodc1.Refresh
     Set Formulario = TelaFornecedores
     XFormForn = "TelaFornecedores"
-    If Not PrimeiraVez Then
+    If Not PRIMEIRAVEZ Then
         TelaValoresGlobais "P"
     End If
-    PrimeiraVez = False
+    PRIMEIRAVEZ = False
     
     If XGT_NomeAplic = "CAPI" Then
         'CmdInserir.Left = 90
@@ -2036,7 +2037,7 @@ Private Sub Form_Activate()
         
         CmdImoveis.Visible = True
     End If
-    MdiPrincipal.BarraStatus.Panels(3).Text = CStr(Adodc1.Recordset.RecordCount) + "/" + CStr(Adodc1.Recordset.RecordCount)
+    MdiPrincipal.BarraStatus.Panels(3).Text = CStr(adodc1.Recordset.RecordCount) + "/" + CStr(adodc1.Recordset.RecordCount)
 End Sub
 Private Sub Form_Load()
     Dim XLT_SQL As String
@@ -2098,7 +2099,7 @@ Private Sub Form_Load()
             'subCarregaDadosNV Adodc1, "", "focl_tx_fantasia", "", XLT_SQL
 
         ElseIf Pessoa = "J" Or Pessoa = "3" Or Pessoa = "4" Then 'Pessoa Jurídica
-            subCarregaDadosNV Adodc1, "", "focl_tx_fantasia", "", "SELECT * FROM ConsGENFornCli WHERE focl_tx_tipo <> 'F' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null))"
+            subCarregaDadosNV adodc1, "", "focl_tx_fantasia", "", "SELECT * FROM ConsGENFornCli WHERE focl_tx_tipo <> 'F' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null))"
             
             DoEvents
             
@@ -2162,7 +2163,7 @@ Private Sub Form_Load()
     ElseIf FornClie = "C" Then 'Cliente
     
     
-        subCarregaDadosNV Adodc1, "", "focl_tx_fantasia", "", "SELECT * FROM ConsGENFornCli WHERE focl_tx_tipo = '" & Pessoa & "' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null))"
+        subCarregaDadosNV adodc1, "", "focl_tx_fantasia", "", "SELECT * FROM ConsGENFornCli WHERE focl_tx_tipo = '" & Pessoa & "' and focl_tx_classe='" & FornClie & "' and (empr_cd_empresa = " & PCodEmpresa & " or (empr_cd_empresa is null))"
         
 
         
@@ -2233,7 +2234,7 @@ Private Sub Form_Load()
     filtra_especial = True
     
     TelaValoresGlobais "G"
-    PrimeiraVez = True
+    PRIMEIRAVEZ = True
 End Sub
 Private Sub Form_Unload(Cancel As Integer)
     subManutencaoJanelasAtivas "R", "TelaFornecedores"
@@ -2248,9 +2249,9 @@ Dim XLD_ID As String
 
     i = 0
             For i = 0 To TDBGrid1.SelBookmarks.Count - 1 Step 1
-                If (Adodc1.Recordset(0)) <> "" Then
-                    XLD_ID = XLD_ID & (Adodc1.Recordset(0)) & ","
-                    Adodc1.Recordset.MoveNext
+                If (adodc1.Recordset(0)) <> "" Then
+                    XLD_ID = XLD_ID & (adodc1.Recordset(0)) & ","
+                    adodc1.Recordset.MoveNext
                 End If
             Next
         XLD_TOTALID = XLD_ID
