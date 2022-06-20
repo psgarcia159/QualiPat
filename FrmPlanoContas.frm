@@ -1,14 +1,14 @@
 VERSION 5.00
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
 Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
 Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "RICHTX32.OCX"
 Begin VB.Form FrmPlanoContas 
    BorderStyle     =   1  'Fixed Single
    Caption         =   "Cadastro de Plano de Contas"
-   ClientHeight    =   8190
+   ClientHeight    =   8220
    ClientLeft      =   6315
    ClientTop       =   3870
    ClientWidth     =   7635
@@ -24,331 +24,8 @@ Begin VB.Form FrmPlanoContas
    LinkTopic       =   "Form1"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   8190
+   ScaleHeight     =   8220
    ScaleWidth      =   7635
-   Begin Threed.SSPanel PanCopiarContaContabilParaCGCRaiz 
-      Height          =   4515
-      Left            =   0
-      TabIndex        =   69
-      Top             =   3120
-      Visible         =   0   'False
-      Width           =   6615
-      _Version        =   65536
-      _ExtentX        =   11668
-      _ExtentY        =   7964
-      _StockProps     =   15
-      Caption         =   "Deseja Replicar a Conta Contábil para outras filiais?"
-      ForeColor       =   16711680
-      BackColor       =   14737632
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      BorderWidth     =   1
-      BevelInner      =   1
-      Alignment       =   0
-      Begin VB.CommandButton CmdRetornarCopia 
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "&Retornar"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   5385
-         TabIndex        =   74
-         Top             =   3975
-         Width           =   975
-      End
-      Begin VB.CommandButton CmdConfimarCopia 
-         BackColor       =   &H00E0E0E0&
-         Caption         =   "&Confirmar"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   4080
-         TabIndex        =   73
-         Top             =   3975
-         Width           =   975
-      End
-      Begin VB.Frame fraEmpresa 
-         BackColor       =   &H00E0E0E0&
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   2895
-         Left            =   195
-         TabIndex        =   70
-         Top             =   960
-         Width           =   6255
-         Begin VB.CheckBox ChkSelecionarEmpresas 
-            BackColor       =   &H00E0E0E0&
-            Caption         =   "Selecionar todas"
-            Height          =   255
-            Left            =   160
-            TabIndex        =   72
-            Top             =   240
-            Width           =   2415
-         End
-         Begin VB.ListBox lsbEmpresas 
-            Height          =   2535
-            Left            =   120
-            Style           =   1  'Checkbox
-            TabIndex        =   71
-            Top             =   555
-            Width           =   6000
-         End
-      End
-      Begin MSAdodcLib.Adodc DatContaCopia 
-         Height          =   330
-         Left            =   780
-         Top             =   4035
-         Visible         =   0   'False
-         Width           =   2415
-         _ExtentX        =   4260
-         _ExtentY        =   582
-         ConnectMode     =   0
-         CursorLocation  =   3
-         IsolationLevel  =   -1
-         ConnectionTimeout=   15
-         CommandTimeout  =   30
-         CursorType      =   3
-         LockType        =   3
-         CommandType     =   8
-         CursorOptions   =   0
-         CacheSize       =   50
-         MaxRecords      =   0
-         BOFAction       =   0
-         EOFAction       =   0
-         ConnectStringType=   1
-         Appearance      =   1
-         BackColor       =   -2147483643
-         ForeColor       =   -2147483640
-         Orientation     =   0
-         Enabled         =   -1
-         Connect         =   ""
-         OLEDBString     =   ""
-         OLEDBFile       =   ""
-         DataSourceName  =   ""
-         OtherAttributes =   ""
-         UserName        =   ""
-         Password        =   ""
-         RecordSource    =   ""
-         Caption         =   "DatContaCopia"
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         _Version        =   393216
-      End
-      Begin MSMask.MaskEdBox MskContaCopia 
-         Height          =   315
-         Left            =   120
-         TabIndex        =   75
-         Top             =   600
-         Width           =   855
-         _ExtentX        =   1508
-         _ExtentY        =   556
-         _Version        =   393216
-         PromptInclude   =   0   'False
-         MaxLength       =   7
-         PromptChar      =   "_"
-      End
-      Begin MSDataListLib.DataCombo CboPlanoContasCopia 
-         Bindings        =   "FrmPlanoContas.frx":0000
-         Height          =   330
-         Left            =   1080
-         TabIndex        =   76
-         Top             =   600
-         Width           =   5340
-         _ExtentX        =   9419
-         _ExtentY        =   582
-         _Version        =   393216
-         MatchEntry      =   -1  'True
-         Style           =   2
-         ListField       =   "desccombo2"
-         BoundColumn     =   "plco_cd_codreduzido"
-         Text            =   ""
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Courier New"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-      End
-   End
-   Begin MSAdodcLib.Adodc DatContaContabilReferencialFCONT 
-      Height          =   330
-      Left            =   3360
-      Top             =   8160
-      Visible         =   0   'False
-      Width           =   1215
-      _ExtentX        =   2143
-      _ExtentY        =   582
-      ConnectMode     =   0
-      CursorLocation  =   3
-      IsolationLevel  =   -1
-      ConnectionTimeout=   15
-      CommandTimeout  =   30
-      CursorType      =   3
-      LockType        =   3
-      CommandType     =   8
-      CursorOptions   =   0
-      CacheSize       =   50
-      MaxRecords      =   0
-      BOFAction       =   0
-      EOFAction       =   0
-      ConnectStringType=   1
-      Appearance      =   1
-      BackColor       =   -2147483643
-      ForeColor       =   -2147483640
-      Orientation     =   0
-      Enabled         =   -1
-      Connect         =   ""
-      OLEDBString     =   ""
-      OLEDBFile       =   ""
-      DataSourceName  =   ""
-      OtherAttributes =   ""
-      UserName        =   ""
-      Password        =   ""
-      RecordSource    =   ""
-      Caption         =   "DatContaContabilReferencialFCONT"
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      _Version        =   393216
-   End
-   Begin MSAdodcLib.Adodc DatCodigoAglutinacao 
-      Height          =   375
-      Left            =   1560
-      Top             =   7680
-      Visible         =   0   'False
-      Width           =   1560
-      _ExtentX        =   2752
-      _ExtentY        =   661
-      ConnectMode     =   0
-      CursorLocation  =   3
-      IsolationLevel  =   -1
-      ConnectionTimeout=   15
-      CommandTimeout  =   30
-      CursorType      =   3
-      LockType        =   3
-      CommandType     =   8
-      CursorOptions   =   0
-      CacheSize       =   50
-      MaxRecords      =   0
-      BOFAction       =   0
-      EOFAction       =   0
-      ConnectStringType=   1
-      Appearance      =   1
-      BackColor       =   -2147483643
-      ForeColor       =   -2147483640
-      Orientation     =   0
-      Enabled         =   -1
-      Connect         =   ""
-      OLEDBString     =   ""
-      OLEDBFile       =   ""
-      DataSourceName  =   ""
-      OtherAttributes =   ""
-      UserName        =   ""
-      Password        =   ""
-      RecordSource    =   ""
-      Caption         =   "DatCodigoAglutinacao"
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      _Version        =   393216
-   End
-   Begin MSAdodcLib.Adodc DatConta 
-      Height          =   330
-      Left            =   120
-      Top             =   7680
-      Visible         =   0   'False
-      Width           =   1335
-      _ExtentX        =   2355
-      _ExtentY        =   582
-      ConnectMode     =   0
-      CursorLocation  =   3
-      IsolationLevel  =   -1
-      ConnectionTimeout=   15
-      CommandTimeout  =   30
-      CursorType      =   3
-      LockType        =   3
-      CommandType     =   8
-      CursorOptions   =   0
-      CacheSize       =   50
-      MaxRecords      =   0
-      BOFAction       =   0
-      EOFAction       =   0
-      ConnectStringType=   1
-      Appearance      =   1
-      BackColor       =   -2147483643
-      ForeColor       =   -2147483640
-      Orientation     =   0
-      Enabled         =   -1
-      Connect         =   ""
-      OLEDBString     =   ""
-      OLEDBFile       =   ""
-      DataSourceName  =   ""
-      OtherAttributes =   ""
-      UserName        =   ""
-      Password        =   ""
-      RecordSource    =   ""
-      Caption         =   "DatConta"
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      _Version        =   393216
-   End
    Begin TabDlg.SSTab tabConta 
       Height          =   7575
       Left            =   0
@@ -369,7 +46,7 @@ Begin VB.Form FrmPlanoContas
          Strikethrough   =   0   'False
       EndProperty
       TabCaption(0)   =   "Informaçoes Gerais"
-      TabPicture(0)   =   "FrmPlanoContas.frx":001C
+      TabPicture(0)   =   "FrmPlanoContas.frx":0000
       Tab(0).ControlEnabled=   -1  'True
       Tab(0).Control(0)=   "LblCodReduzido"
       Tab(0).Control(0).Enabled=   0   'False
@@ -403,21 +80,100 @@ Begin VB.Form FrmPlanoContas
       Tab(0).Control(14).Enabled=   0   'False
       Tab(0).ControlCount=   15
       TabCaption(1)   =   "Financeiro"
-      TabPicture(1)   =   "FrmPlanoContas.frx":0038
+      TabPicture(1)   =   "FrmPlanoContas.frx":001C
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "FraNatureza"
       Tab(1).Control(1)=   "panTaxa"
       Tab(1).ControlCount=   2
       TabCaption(2)   =   "Orçamento"
-      TabPicture(2)   =   "FrmPlanoContas.frx":0054
+      TabPicture(2)   =   "FrmPlanoContas.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "TxtMemoriaCalculo"
-      Tab(2).Control(1)=   "FraOrcamento"
-      Tab(2).Control(2)=   "Frame2"
-      Tab(2).Control(3)=   "FraClassificacao"
-      Tab(2).Control(4)=   "PanBaseCaixa"
-      Tab(2).Control(5)=   "LblMemoriaCalculo"
-      Tab(2).ControlCount=   6
+      Tab(2).Control(0)=   "FrameGerOfi"
+      Tab(2).Control(1)=   "fraCriterioBloqueio"
+      Tab(2).Control(2)=   "TxtMemoriaCalculo"
+      Tab(2).Control(3)=   "FraOrcamento"
+      Tab(2).Control(4)=   "Frame2"
+      Tab(2).Control(5)=   "FraClassificacao"
+      Tab(2).Control(6)=   "PanBaseCaixa"
+      Tab(2).Control(7)=   "LblMemoriaCalculo"
+      Tab(2).ControlCount=   8
+      Begin VB.Frame FrameGerOfi 
+         Caption         =   " Contabilidade Gerencial ou Oficial?"
+         BeginProperty Font 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H00000040&
+         Height          =   870
+         Left            =   -74880
+         TabIndex        =   81
+         Top             =   6240
+         Width           =   3645
+         Begin VB.OptionButton OptGerencial 
+            Caption         =   "Gerencial"
+            Height          =   255
+            Left            =   600
+            TabIndex        =   83
+            Top             =   360
+            Width           =   990
+         End
+         Begin VB.OptionButton OptOficial 
+            Caption         =   "Oficial"
+            Height          =   255
+            Left            =   1800
+            TabIndex        =   82
+            Top             =   360
+            Value           =   -1  'True
+            Width           =   1005
+         End
+      End
+      Begin VB.Frame fraCriterioBloqueio 
+         Caption         =   "Critérios"
+         BeginProperty Font 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   855
+         Left            =   -73920
+         TabIndex        =   77
+         Top             =   2040
+         Width           =   6375
+         Begin VB.OptionButton optCriterioNao 
+            Caption         =   "Não"
+            Height          =   255
+            Left            =   5040
+            TabIndex        =   80
+            Top             =   360
+            Value           =   -1  'True
+            Width           =   1095
+         End
+         Begin VB.OptionButton optAlerta 
+            Caption         =   "Alerta"
+            Height          =   255
+            Left            =   3000
+            TabIndex        =   79
+            Top             =   360
+            Width           =   975
+         End
+         Begin VB.OptionButton ObtBloqueio 
+            Caption         =   "Bloqueio"
+            Height          =   255
+            Left            =   1080
+            TabIndex        =   78
+            Top             =   360
+            Width           =   975
+         End
+      End
       Begin VB.Frame Frame4 
          Caption         =   "Natureza ECD"
          BeginProperty Font 
@@ -436,9 +192,9 @@ Begin VB.Form FrmPlanoContas
          Width           =   7155
          Begin VB.ComboBox CboNaturezaECD 
             Height          =   315
-            ItemData        =   "FrmPlanoContas.frx":0070
+            ItemData        =   "FrmPlanoContas.frx":0054
             Left            =   120
-            List            =   "FrmPlanoContas.frx":0089
+            List            =   "FrmPlanoContas.frx":006D
             Style           =   2  'Dropdown List
             TabIndex        =   67
             Top             =   360
@@ -454,8 +210,8 @@ Begin VB.Form FrmPlanoContas
             _ExtentX        =   635
             _ExtentY        =   582
             _StockProps     =   78
-            MouseIcon       =   "FrmPlanoContas.frx":00D3
-            Picture         =   "FrmPlanoContas.frx":0525
+            MouseIcon       =   "FrmPlanoContas.frx":00B7
+            Picture         =   "FrmPlanoContas.frx":0509
          End
       End
       Begin VB.Frame Frame3 
@@ -509,7 +265,7 @@ Begin VB.Form FrmPlanoContas
          Top             =   5300
          Width           =   7155
          Begin MSDataListLib.DataCombo CboContaContabilReferencial 
-            Bindings        =   "FrmPlanoContas.frx":0637
+            Bindings        =   "FrmPlanoContas.frx":061B
             Height          =   330
             Left            =   120
             TabIndex        =   56
@@ -533,7 +289,7 @@ Begin VB.Form FrmPlanoContas
             EndProperty
          End
          Begin MSDataListLib.DataCombo CboContaContabilReferencialFCONT 
-            Bindings        =   "FrmPlanoContas.frx":0661
+            Bindings        =   "FrmPlanoContas.frx":0645
             Height          =   330
             Left            =   120
             TabIndex        =   61
@@ -566,8 +322,8 @@ Begin VB.Form FrmPlanoContas
             _ExtentX        =   635
             _ExtentY        =   582
             _StockProps     =   78
-            MouseIcon       =   "FrmPlanoContas.frx":0690
-            Picture         =   "FrmPlanoContas.frx":0AE2
+            MouseIcon       =   "FrmPlanoContas.frx":0674
+            Picture         =   "FrmPlanoContas.frx":0AC6
          End
          Begin Threed.SSCommand CmdLimparContaReferencialFCONT 
             Height          =   330
@@ -579,8 +335,8 @@ Begin VB.Form FrmPlanoContas
             _ExtentX        =   635
             _ExtentY        =   582
             _StockProps     =   78
-            MouseIcon       =   "FrmPlanoContas.frx":0BF4
-            Picture         =   "FrmPlanoContas.frx":1046
+            MouseIcon       =   "FrmPlanoContas.frx":0BD8
+            Picture         =   "FrmPlanoContas.frx":102A
          End
          Begin VB.Label LblContaSped 
             Caption         =   "Conta Contábil FCONT"
@@ -660,7 +416,7 @@ Begin VB.Form FrmPlanoContas
          Height          =   2940
          Left            =   -74865
          TabIndex        =   49
-         Top             =   2055
+         Top             =   3135
          Width           =   7335
          Begin VB.CommandButton cmdOperacao 
             Appearance      =   0  'Flat
@@ -761,7 +517,7 @@ Begin VB.Form FrmPlanoContas
             PromptChar      =   "_"
          End
          Begin MSDataListLib.DataCombo CboPlanoContas 
-            Bindings        =   "FrmPlanoContas.frx":1158
+            Bindings        =   "FrmPlanoContas.frx":113C
             Height          =   330
             Left            =   1050
             TabIndex        =   28
@@ -794,9 +550,8 @@ Begin VB.Form FrmPlanoContas
             _ExtentX        =   12197
             _ExtentY        =   2408
             _Version        =   393217
-            Enabled         =   -1  'True
             HideSelection   =   0   'False
-            TextRTF         =   $"FrmPlanoContas.frx":116F
+            TextRTF         =   $"FrmPlanoContas.frx":1153
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "Lucida Console"
                Size            =   9.75
@@ -829,7 +584,7 @@ Begin VB.Form FrmPlanoContas
          EndProperty
          ForeColor       =   &H00000040&
          Height          =   465
-         Left            =   -71550
+         Left            =   -71520
          TabIndex        =   48
          Top             =   810
          Width           =   4005
@@ -867,8 +622,8 @@ Begin VB.Form FrmPlanoContas
             _ExtentX        =   556
             _ExtentY        =   503
             _StockProps     =   78
-            MouseIcon       =   "FrmPlanoContas.frx":11F2
-            Picture         =   "FrmPlanoContas.frx":1644
+            MouseIcon       =   "FrmPlanoContas.frx":11D6
+            Picture         =   "FrmPlanoContas.frx":1628
          End
       End
       Begin VB.TextBox TxtCodRelacionamento 
@@ -1139,9 +894,9 @@ Begin VB.Form FrmPlanoContas
          Width           =   2145
          Begin VB.ComboBox CboClassEmprObr 
             Height          =   315
-            ItemData        =   "FrmPlanoContas.frx":1756
+            ItemData        =   "FrmPlanoContas.frx":173A
             Left            =   240
-            List            =   "FrmPlanoContas.frx":1763
+            List            =   "FrmPlanoContas.frx":1747
             Style           =   2  'Dropdown List
             TabIndex        =   6
             Top             =   240
@@ -1200,6 +955,329 @@ Begin VB.Form FrmPlanoContas
          Top             =   915
          Width           =   1515
       End
+   End
+   Begin Threed.SSPanel PanCopiarContaContabilParaCGCRaiz 
+      Height          =   4515
+      Left            =   480
+      TabIndex        =   69
+      Top             =   2640
+      Visible         =   0   'False
+      Width           =   6615
+      _Version        =   65536
+      _ExtentX        =   11668
+      _ExtentY        =   7964
+      _StockProps     =   15
+      Caption         =   "Deseja Replicar a Conta Contábil para outras filiais?"
+      ForeColor       =   16711680
+      BackColor       =   14737632
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      BorderWidth     =   1
+      BevelInner      =   1
+      Alignment       =   0
+      Begin VB.CommandButton CmdRetornarCopia 
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "&Retornar"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   5385
+         TabIndex        =   74
+         Top             =   3975
+         Width           =   975
+      End
+      Begin VB.CommandButton CmdConfimarCopia 
+         BackColor       =   &H00E0E0E0&
+         Caption         =   "&Confirmar"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   4080
+         TabIndex        =   73
+         Top             =   3975
+         Width           =   975
+      End
+      Begin VB.Frame fraEmpresa 
+         BackColor       =   &H00E0E0E0&
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   2895
+         Left            =   195
+         TabIndex        =   70
+         Top             =   960
+         Width           =   6255
+         Begin VB.CheckBox ChkSelecionarEmpresas 
+            BackColor       =   &H00E0E0E0&
+            Caption         =   "Selecionar todas"
+            Height          =   255
+            Left            =   160
+            TabIndex        =   72
+            Top             =   240
+            Width           =   2415
+         End
+         Begin VB.ListBox lsbEmpresas 
+            Height          =   2535
+            Left            =   120
+            Style           =   1  'Checkbox
+            TabIndex        =   71
+            Top             =   555
+            Width           =   6000
+         End
+      End
+      Begin MSAdodcLib.Adodc DatContaCopia 
+         Height          =   330
+         Left            =   780
+         Top             =   4035
+         Visible         =   0   'False
+         Width           =   2415
+         _ExtentX        =   4260
+         _ExtentY        =   582
+         ConnectMode     =   0
+         CursorLocation  =   3
+         IsolationLevel  =   -1
+         ConnectionTimeout=   15
+         CommandTimeout  =   30
+         CursorType      =   3
+         LockType        =   3
+         CommandType     =   8
+         CursorOptions   =   0
+         CacheSize       =   50
+         MaxRecords      =   0
+         BOFAction       =   0
+         EOFAction       =   0
+         ConnectStringType=   1
+         Appearance      =   1
+         BackColor       =   -2147483643
+         ForeColor       =   -2147483640
+         Orientation     =   0
+         Enabled         =   -1
+         Connect         =   ""
+         OLEDBString     =   ""
+         OLEDBFile       =   ""
+         DataSourceName  =   ""
+         OtherAttributes =   ""
+         UserName        =   ""
+         Password        =   ""
+         RecordSource    =   ""
+         Caption         =   "DatContaCopia"
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         _Version        =   393216
+      End
+      Begin MSMask.MaskEdBox MskContaCopia 
+         Height          =   315
+         Left            =   120
+         TabIndex        =   75
+         Top             =   600
+         Width           =   855
+         _ExtentX        =   1508
+         _ExtentY        =   556
+         _Version        =   393216
+         PromptInclude   =   0   'False
+         MaxLength       =   7
+         PromptChar      =   "_"
+      End
+      Begin MSDataListLib.DataCombo CboPlanoContasCopia 
+         Bindings        =   "FrmPlanoContas.frx":1763
+         Height          =   330
+         Left            =   1080
+         TabIndex        =   76
+         Top             =   600
+         Width           =   5340
+         _ExtentX        =   9419
+         _ExtentY        =   582
+         _Version        =   393216
+         MatchEntry      =   -1  'True
+         Style           =   2
+         ListField       =   "desccombo2"
+         BoundColumn     =   "plco_cd_codreduzido"
+         Text            =   ""
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Courier New"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+   End
+   Begin MSAdodcLib.Adodc DatContaContabilReferencialFCONT 
+      Height          =   330
+      Left            =   3360
+      Top             =   8160
+      Visible         =   0   'False
+      Width           =   1215
+      _ExtentX        =   2143
+      _ExtentY        =   582
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "DatContaContabilReferencialFCONT"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
+   End
+   Begin MSAdodcLib.Adodc DatCodigoAglutinacao 
+      Height          =   375
+      Left            =   1560
+      Top             =   7680
+      Visible         =   0   'False
+      Width           =   1560
+      _ExtentX        =   2752
+      _ExtentY        =   661
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "DatCodigoAglutinacao"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
+   End
+   Begin MSAdodcLib.Adodc DatConta 
+      Height          =   330
+      Left            =   120
+      Top             =   7680
+      Visible         =   0   'False
+      Width           =   1335
+      _ExtentX        =   2355
+      _ExtentY        =   582
+      ConnectMode     =   0
+      CursorLocation  =   3
+      IsolationLevel  =   -1
+      ConnectionTimeout=   15
+      CommandTimeout  =   30
+      CursorType      =   3
+      LockType        =   3
+      CommandType     =   8
+      CursorOptions   =   0
+      CacheSize       =   50
+      MaxRecords      =   0
+      BOFAction       =   0
+      EOFAction       =   0
+      ConnectStringType=   1
+      Appearance      =   1
+      BackColor       =   -2147483643
+      ForeColor       =   -2147483640
+      Orientation     =   0
+      Enabled         =   -1
+      Connect         =   ""
+      OLEDBString     =   ""
+      OLEDBFile       =   ""
+      DataSourceName  =   ""
+      OtherAttributes =   ""
+      UserName        =   ""
+      Password        =   ""
+      RecordSource    =   ""
+      Caption         =   "DatConta"
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      _Version        =   393216
    End
    Begin VB.CommandButton cmdSair 
       Caption         =   "Sair"
@@ -1495,8 +1573,9 @@ Private Sub CmdConfirmar_Click()
   Dim XLI_TAMNIVEL              As Integer
   Dim XLT_Natureza              As String
   Dim XLT_TIPO                  As String
-  Dim XLT_CLASS_EMPROBRA        As String * 1 'Declarada em 09/06/2008 - Patrícia
+  Dim XLT_CLASS_EMPROBRA        As String * 1       'Declarada em 09/06/2008 - Patrícia
   Dim XLT_ORCAMENTO             As String
+  Dim XLT_CRITERIO              As String           'critério de bloqueio ou alerta
   Dim XLT_NIVELSUP              As String
   Dim XLT_CODESTRUTSM           As String           'Código Estruturado sem máscara
   Dim XLO_EXISTE                As ADODB.Recordset
@@ -1507,7 +1586,8 @@ Private Sub CmdConfirmar_Click()
   Dim XLT_SLDANTERIOR           As String           'Indica se a conta irá compor o saldo anterior (relatório de fluxo de caixa
   Dim VLT_MSKPADRAO()           As String
   Dim VLT_MSKDIGITADA()         As String
-  Dim x As Integer
+  Dim XLT_GERENCIAL_OFICIAL     As String * 1       '- Flag de conta gerencial/oficial 27/11/2021
+  Dim X As Integer
   
   On Error GoTo Erro
     
@@ -1517,9 +1597,9 @@ Private Sub CmdConfirmar_Click()
   VLT_MSKPADRAO() = Split(pPlanoCmascara, ".")
   VLT_MSKDIGITADA() = Split(MskPlanoC, ".")
   
-  For x = LBound(VLT_MSKPADRAO) To UBound(VLT_MSKPADRAO)
-      If Trim(VLT_MSKDIGITADA(x)) <> "" Then
-          If Len(VLT_MSKPADRAO(x)) <> Len(Trim(VLT_MSKDIGITADA(x))) Then
+  For X = LBound(VLT_MSKPADRAO) To UBound(VLT_MSKPADRAO)
+      If Trim(VLT_MSKDIGITADA(X)) <> "" Then
+          If Len(VLT_MSKPADRAO(X)) <> Len(Trim(VLT_MSKDIGITADA(X))) Then
                MsgBox "Máscara Inválida!", vbCritical + vbOKOnly, "ATENÇÃO"
                Exit Sub
           End If
@@ -1577,7 +1657,7 @@ Private Sub CmdConfirmar_Click()
   XLI_TAMNIVEL = FunTamanhoNivel(MskPlanoC.Text, XLI_ULTNIVEL)
     
   'Tipo da conta
-  If OptAnalitico Then
+  If optAnalitico Then
       XLT_TIPO = "A"
   Else 'Sintético
       XLT_TIPO = "S"
@@ -1630,6 +1710,24 @@ Private Sub CmdConfirmar_Click()
   Else
     XLT_ORCAMENTO = "N"
   End If
+  
+  
+  'Flag de Contabilidade Gerencial/Oficial, inserido em 27/11/2021
+  If OptOficial Then
+    XLT_GERENCIAL_OFICIAL = "O"
+  Else
+    XLT_GERENCIAL_OFICIAL = "G"
+  End If
+    
+  
+  'criterio bloqueio alerta
+  'If optBloqueio.Value Then
+   ' XLT_CRITERIO = "B"
+  'ElseIf optAlerta Then
+   ' XLT_CRITERIO = "A"
+  'Else
+   ' XLT_CRITERIO = "N"
+  'End If
     
   'Classificação
   If OptResultado Then
@@ -1673,7 +1771,7 @@ Private Sub CmdConfirmar_Click()
       "  plco_nr_TamNivel, " & _
       "  natu_cd_Natureza, " & _
       "  plco_cd_EstrutSM, " & _
-      "  plco_tx_orcamento, " & _
+      "  plco_tx_orcamento, plco_tx_Bloq_Alerta, " & _
       "  plco_tx_TaxaAdm, " & _
       "  plco_tx_classificacao, " & _
       "  plco_bl_BaseCaixa, " & _
@@ -1684,7 +1782,7 @@ Private Sub CmdConfirmar_Click()
       "  plcr_cd_planocontasreferencial, " & _
       "  plcr_cd_planocontasreferencialFCONT, " & _
       "  plco_nr_NaturezaECD, plco_tx_EmpObr, " & _
-      "  plco_tx_status ) "
+      "  plco_tx_status, plco_tx_GerencialOficial ) "
       
       
 
@@ -1702,6 +1800,7 @@ Private Sub CmdConfirmar_Click()
         XLI_NATUCONT & "," & _
         "'" & XLT_CODESTRUTSM & "'," & _
         "'" & XLT_ORCAMENTO & "'," & _
+        "'" & XLT_CRITERIO & "'," & _
         "'" & XLT_TAXAADM & "'," & _
         "'" & XLT_CLASSIFICACAO & "'," & _
         "'" & XLT_BASECAIXA & "'," & _
@@ -1711,7 +1810,7 @@ Private Sub CmdConfirmar_Click()
         "'" & rtfFormula.Text & "', " & _
         FunNuloBanco(CboContaContabilReferencial.BoundText) & ", " & FunNuloBanco(CboContaContabilReferencialFCONT.BoundText) & ", " & _
         "" & FunNuloBanco(CboNaturezaECD.ItemData(IIf(CboNaturezaECD.ListIndex = -1, 0, CboNaturezaECD.ListIndex))) & ",'" & FunNulo(XLT_CLASS_EMPROBRA) & "', " & _
-        "'" & IIf(OptAtivo.Value = 0, "I", "A") & "')"
+        "'" & IIf(OptAtivo.Value = 0, "I", "A") & "', '" & XLT_GERENCIAL_OFICIAL & "')"
         
         Conexao.Execute XGT_SQL
         
@@ -1750,6 +1849,7 @@ Private Sub CmdConfirmar_Click()
       " natu_cd_Natureza = " & CStr(XLI_NATUCONT) & "," & _
       " plco_tx_recdesp = '" & XLT_Natureza & "'," & _
       " plco_tx_orcamento = '" & XLT_ORCAMENTO & "'," & _
+      " plco_tx_Bloq_Alerta = '" & XLT_CRITERIO & "'," & _
       " plco_tx_TaxaAdm = '" & FunNulo(XLT_TAXAADM) & "', " & _
       " plco_tx_classificacao = '" & (XLT_CLASSIFICACAO) & "', " & _
       " plco_bl_BaseCaixa = '" & XLT_BASECAIXA & "', " & _
@@ -1760,7 +1860,8 @@ Private Sub CmdConfirmar_Click()
       " plcr_cd_planocontasreferencial = " & FunNuloBanco(CboContaContabilReferencial.BoundText) & ",  " & _
       " plcr_cd_planocontasreferencialFCONT = " & FunNuloBanco(CboContaContabilReferencialFCONT.BoundText) & ",  " & _
       " plco_nr_NaturezaECD = " & FunNuloBanco(CboNaturezaECD.ItemData(IIf(CboNaturezaECD.ListIndex = -1, 0, CboNaturezaECD.ListIndex))) & ", plco_tx_EmpObr = '" & FunNulo(XLT_CLASS_EMPROBRA) & "'," & _
-      " plco_tx_status = '" & IIf(OptAtivo.Value = 0, "I", "A") & "'" & _
+      " plco_tx_status = '" & IIf(OptAtivo.Value = 0, "I", "A") & "', " & _
+      " plco_tx_GerencialOficial = '" & XLT_GERENCIAL_OFICIAL & "'" & _
       " WHERE plco_cd_conta = '" & Chave & "'"
 
       
@@ -1770,11 +1871,10 @@ Private Sub CmdConfirmar_Click()
   
   Conexao.CommitTrans
     
-'  XGB_RESPOSTA = True
-'  Unload Me
+  XGB_RESPOSTA = True
+  Unload Me
+  
   Exit Sub
-    XGB_RESPOSTA = True
-    Unload Me
 
 Erro:
   If XLB_TRANSATIVA Then Conexao.RollbackTrans
@@ -1937,9 +2037,9 @@ Private Sub Form_Load()
     
     'Tipo de conta (Analítico / Sintético)
     If XLO_RSCONTA("plco_tx_tipo").Value = "A" Then
-      OptAnalitico.Value = True
+      optAnalitico.Value = True
     Else
-      OptSintetico.Value = True
+      optSintetico.Value = True
     End If
        
     'Classificação Empreendimento/Obra - Inserido em 09/06/08 - Patrícia
@@ -1983,6 +2083,17 @@ Private Sub Form_Load()
     Else
       OptOrcSIM.Value = False
     End If
+     
+     
+    'Flag Contabilidade Gerencial ou Oficial
+    If XLO_RSCONTA("plco_tx_GerencialOficial").Value = "O" Then
+      OptOficial.Value = True
+      OptGerencial.Value = False
+    Else
+      OptOficial.Value = False
+      OptGerencial.Value = True
+    End If
+     
      
     'Classificação
     If XLO_RSCONTA("plco_tx_classificacao").Value = "R" Then
@@ -2040,8 +2151,8 @@ Private Sub Form_Load()
 '**Inicio - Larissa Moura 28/05/08
     'Desabilita a opção de mudar o tipo da conta contábil
     FraTipo.Enabled = False
-    OptAnalitico.Enabled = False
-    OptSintetico.Enabled = False
+    optAnalitico.Enabled = False
+    optSintetico.Enabled = False
 '**Fim - Larissa Moura 28/05/08
 End Sub
 
@@ -2082,18 +2193,18 @@ End Function
 
 Private Sub MskPlanoC_LostFocus()
     Dim VLT_MSKDIGITADA() As String
-    Dim x As Integer
+    Dim X As Integer
 
     VLT_MSKDIGITADA() = Split(MskPlanoC, ".")
 
-    For x = LBound(VLT_MSKDIGITADA) To UBound(VLT_MSKDIGITADA)
-        If Trim(VLT_MSKDIGITADA(x)) = "" Then
-            OptSintetico.Value = True
+    For X = LBound(VLT_MSKDIGITADA) To UBound(VLT_MSKDIGITADA)
+        If Trim(VLT_MSKDIGITADA(X)) = "" Then
+            optSintetico.Value = True
             Exit Sub
         End If
     Next
     
-    OptAnalitico.Value = True
+    optAnalitico.Value = True
 End Sub
 
 Private Sub OptInvestimento_Click()

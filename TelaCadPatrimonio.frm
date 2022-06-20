@@ -1,10 +1,10 @@
 VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "comdlg32.ocx"
-Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "msmask32.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
 Object = "{0BA686C6-F7D3-101A-993E-0000C0EF6F5E}#1.0#0"; "THREED32.OCX"
-Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
-Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "msdatlst.ocx"
+Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "mscomct2.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{F0D2F211-CCB0-11D0-A316-00AA00688B10}#1.0#0"; "MSDATLST.OCX"
 Object = "{DEF7CADD-83C0-11D0-A0F1-00A024703500}#7.0#0"; "todg7.ocx"
 Begin VB.Form TelaCadPatrimonio 
    Caption         =   "Tabela de Manutenção do Patrimônio"
@@ -70,7 +70,7 @@ Begin VB.Form TelaCadPatrimonio
             _ExtentX        =   2143
             _ExtentY        =   556
             _Version        =   393216
-            Format          =   43253763
+            Format          =   107085827
             CurrentDate     =   37803
          End
          Begin VB.Label Label1 
@@ -999,7 +999,7 @@ Dim FRM_SQLATIVO As String        'Atualizar o SQL Ativo após modificações de fi
 Private Sub SubHabilitaBotoes()
 
     Dim SN As Boolean
-    If FunTabelaVazia(Adodc1) Then
+    If FunTabelaVazia(adodc1) Then
         SN = False
     Else
         SN = True
@@ -1103,7 +1103,7 @@ End Sub
 Private Sub cboLocalizar_Change()
 
   If cboLocalizar.BoundText <> "" Then
-      Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+      adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
   End If
 
 End Sub
@@ -1115,7 +1115,7 @@ Private Sub CmdAltCodigo_Click()
   PanAlterarCodigo.Top = (TDBGrid1.Height - PanAlterarCodigo.Height) / 2
   TDBGrid1.Enabled = False
   PanAlterarCodigo.Visible = True
-  LblCodOriginal.Caption = Adodc1.Recordset!patr_cd_Patrimonio
+  LblCodOriginal.Caption = adodc1.Recordset!patr_cd_Patrimonio
   MskCodNovo.PromptInclude = False
   MskCodNovo.Text = ""
   MskCodNovo.PromptInclude = True
@@ -1170,13 +1170,15 @@ Private Sub CmdConfirmaDEP_Click()
     Dim XLB_PRIMEIRAVEZ             As Boolean
     Dim XLO_CATEGORIA               As ADODB.Recordset
 
-    On Error GoTo TrataErro
+   '-- On Error GoTo TrataErro
     
     XLB_PRIMEIRAVEZ = False
     
     XLT_MSG = ""
     
-    'Verifica se o mês selecionado está fechado na Contabilidade
+    '
+    ' - Verifica se o mês selecionado está fechado na Contabilidade
+    ' -------------------------------------------------------------------------
     If funMesFechado(CVDate("01/" & Format(dtpMesAno, "MM/yyyy"))) <> "A" Then
         XLT_SQL = "Não é possível efetuar depreciações neste mês, pois o mês contábil já foi fechado. " _
             + Chr(13) + "Entre em contato com a Contabilidade."
@@ -1184,17 +1186,21 @@ Private Sub CmdConfirmaDEP_Click()
         Exit Sub
     End If
     
+    '
+    ' - Verifica a última data de execução do cálculo da Depreciação
+    ' -------------------------------------------------------------------------
     XLD_COMPETENCIA = dtpMesAno.Value
     
     XLT_SQL = "SELECT * FROM " & _
               "(SELECT " & _
               "    empr_cd_empresa, " & _
               "    patr_cd_patrimonio, " & _
-              "    MAX(DATEADD(D,-1,DATEADD(M, 1, CONVERT(VARCHAR, depr_cd_Mes) + '/01/' + CONVERT(VARCHAR, depr_cd_Ano)))) UltimaDepreciacao, " & _
+              "    MAX(DATEADD(D, -1, DATEADD(M, 1, CONVERT(VARCHAR, depr_cd_Mes) + '/01/' + CONVERT(VARCHAR, depr_cd_Ano)))) UltimaDepreciacao, " & _
               "    DATEDIFF(M, MAX(DATEADD(D, -1,DATEADD(M, 1, CONVERT(VARCHAR, depr_cd_Mes) + '/01/' + CONVERT(VARCHAR, depr_cd_Ano)))), '" & Format(XLD_COMPETENCIA, "MM/DD/YYYY") & "') QtdMeses " & _
               "FROM Depreciacao " & _
               "GROUP BY empr_cd_empresa, patr_cd_Patrimonio) Depreciacao " & _
               "WHERE QtdMeses > 0 AND empr_cd_empresa = " & PCodEmpresa
+              
     SubQOpenRecordset XLO_DEPRECIACAO, XLT_SQL, Estatico
     
     If Not XLO_DEPRECIACAO.EOF Then
@@ -1203,46 +1209,67 @@ Private Sub CmdConfirmaDEP_Click()
        End If
     End If
     
+    '
+    ' - Define o inicio de transação para rollback
+    ' -------------------------------------------------------------------------
     Conexao.BeginTrans
+    
     Me.MousePointer = vbHourglass
-    'Verifica se o mês selecionado já foi gerado
+    
+    '
+    ' - Verifica se o mês selecionado já foi gerado
+    ' -------------------------------------------------------------------------
     XLT_SQL = "SELECT * FROM Depreciacao " & _
                 "WHERE depr_cd_mes = " & Format(dtpMesAno, "MM") & _
                 "  AND depr_cd_ano = " & Format(dtpMesAno, "yyyy") & _
                 "  AND empr_cd_empresa = " & CStr(PCodEmpresa)
+                
     SubQOpenRecordset XLO_CHECAGEM, XLT_SQL, Estatico
+    
     If Not XLO_CHECAGEM.EOF Then
-        'Confirma substituição dos registros existentes
+        '
+        ' - Confirma substituição dos registros existentes
+        ' ---------------------------------------------------------------------
         If MsgBox("Já foram gerados registros de depreciação para o mês selecionado. Deseja recalcular a depreciação mensal e substituir os registros existentes ?", vbInformation + vbYesNo, "CUIDADO") = vbNo Then
           Conexao.RollbackTrans
           Exit Sub
         End If
         
-        'Antes de apagar deve resetar os valores de totalização na tabela de patrimonio
-        'Fazer um loop e ir apagando de um em um
+        '
+        ' - Antes de apagar deve resetar os valores de totalização na tabela de patrimonio
+        '   Fazer um loop e ir apagando de um em um
+        ' ---------------------------------------------------------------------
         Do While Not XLO_CHECAGEM.EOF
            
-           If Adodc1.Recordset.Fields("patr_nr_MesesDep") > Adodc1.Recordset.Fields("patr_nr_QtdMeses") Then
-                
-                XLT_SQL = "UPDATE Patrimonios SET " & _
-                              "patr_nr_QtdMeses = (patr_nr_QtdMeses - 1), " & _
-                              "patr_vl_ValDepreciado = patr_vl_ValDepreciado - " & Str(XLO_CHECAGEM!depr_vl_depreciacao) & ", " & _
-                              "patr_tx_depreciado = 'N' " & _
-                          "WHERE patr_cd_patrimonio = '" & XLO_CHECAGEM!patr_cd_Patrimonio & "'"
+            If adodc1.Recordset.Fields("patr_nr_MesesDep") > adodc1.Recordset.Fields("patr_nr_QtdMeses") Then
+                 
+                 XLT_SQL = "UPDATE Patrimonios SET " & _
+                               "patr_nr_QtdMeses = (patr_nr_QtdMeses - 1), " & _
+                               "patr_vl_ValDepreciado = patr_vl_ValDepreciado - " & Str(XLO_CHECAGEM!depr_vl_depreciacao) & ", " & _
+                               "patr_tx_depreciado = 'N' " & _
+                           "WHERE patr_cd_patrimonio = '" & XLO_CHECAGEM!patr_cd_Patrimonio & "'"
+                           
                 Conexao.Execute XLT_SQL
-                
+                 
+            End If
+            
             XLO_CHECAGEM.MoveNext
-           End If
+            
         Loop
                     
-        'Apagar os registros existentes
+        '
+        ' - Apagar os registros existentes
+        ' ---------------------------------------------------------------------
         XLT_SQL = "DELETE Depreciacao " & _
                     "WHERE depr_cd_mes = " & Format(dtpMesAno, "MM") & _
                     "  AND depr_cd_ano = " & Format(dtpMesAno, "yyyy") & _
                     "  AND empr_cd_empresa = " & CStr(PCodEmpresa)
+                    
         Conexao.Execute XLT_SQL
         
-        'Apagar os registros na tabela de lançamentos (contabilidade)
+        '
+        ' - Apagar os registros na tabela de lançamentos (contabilidade)
+        ' ---------------------------------------------------------------------
         XLD_COMPETENCIA = CVDate(Format(dtpMesAno.Value, "DD/MM/yyyy")) 'Alterado em 15/09/08 - Patrícia. Anterior: XLD_COMPETENCIA = CVDate("01/" & Format(dtpMesAno.Value, "MM/yyyy")) - documentado em 15/09/08 - Patrícia
         
         XLI_MES = Val(Format(dtpMesAno.Value, "MM"))    'Alterado em 25/09/08 - Patrícia. Anterior: XLD_COMPETENCIA = CVDate("01/" & Format(dtpMesAno.Value, "MM/yyyy"))
@@ -1252,13 +1279,16 @@ Private Sub CmdConfirmaDEP_Click()
                   "WHERE MONTH(lanc_dt_data) = " & XLI_MES & " AND YEAR(lanc_dt_data) = " & XLI_ANO & " AND " & _
                         "lanc_tx_origem = 'PD' AND " & _
                         "empr_cd_empresa = " & PCodEmpresa
+                        
         Conexao.Execute XLT_SQL
         
     End If
 
-    'Fazer um loop em todos os Bens Patrimoniais que não possuem status de vendido e descartado
-    'que ainda estão pendentes de depreciação, ou seja, patr_tx_depreciado <> "S" e patr_tx_deprecia = 'S'
-    'e quantidade de meses a depreciar seja menor que a quantidade de meses de depreciação do bem
+    '
+    ' - Fazer um loop em todos os Bens Patrimoniais que não possuem status de vendido e descartado
+    '   que ainda estão pendentes de depreciação, ou seja, patr_tx_depreciado <> "S" e patr_tx_deprecia = 'S'
+    '   e quantidade de meses a depreciar seja menor que a quantidade de meses de depreciação do bem
+    ' -------------------------------------------------------------------------
     XLT_SQL = "SELECT empr_cd_Empresa, patr_cd_Patrimonio, Patrimonios.capa_cd_categoria, focl_cd_FornCli, patr_tx_especificacao, patr_tx_status, patr_dt_compra, patr_nr_garantia, cere_cd_Pcr, patr_vl_compra, patr_dt_cadastro, " & _
               "patr_nr_MesesDep, patr_nr_QtdMeses, patr_vl_ValDepreciado, patr_tx_depreciado, patr_tx_deprecia, patr_tx_observacao, patr_pt_TaxaDep, patr_tx_Taxa_Ou_Mensal, " & _
               "patr_pt_PercentDepr , patr_tx_NumSerie, patr_tx_NotaFiscal, patr_dt_VendaDescarte, capa_tx_MaterialControlado " & _
@@ -1268,13 +1298,15 @@ Private Sub CmdConfirmaDEP_Click()
               " AND patr_tx_status <> '04' AND patr_tx_status <> '05'" & _
               " AND patr_tx_depreciado <> 'S'" & " AND patr_tx_deprecia = 'S' AND (capa_tx_MaterialControlado IS NULL OR capa_tx_MaterialControlado = 'N')" & _
               " AND ((patr_nr_MesesDep > patr_nr_QtdMeses )OR patr_pt_TaxaDep>0) " 'linha de código alterada em: 08/09/08 -Patrícia. Anterior: " AND patr_nr_MesesDep > patr_nr_QtdMeses"
+              
     SubQOpenRecordset XLO_PATRIMONIOS, XLT_SQL, Estatico
 
     Do While Not XLO_PATRIMONIOS.EOF
 
         XLT_PATRIMONIO = XLO_PATRIMONIOS!patr_cd_Patrimonio
-        XLT_PCR = FunNulo(XLO_PATRIMONIOS!cere_cd_Pcr)
-        XLT_CODCATEGORIA = CStr(XLO_PATRIMONIOS!capa_cd_categoria)
+        XLT_PCR = FunNulo(XLO_PATRIMONIOS!cere_cd_pcr)
+'        XLT_CODCATEGORIA = CStr(XLO_PATRIMONIOS!capa_cd_categoria) ' Alterado em 25/04/2022 p/Paulo Garcia - Campo não pode receber NULL
+        XLT_CODCATEGORIA = CStr(IIf(Not IsNull(XLO_PATRIMONIOS!capa_cd_categoria), XLO_PATRIMONIOS!capa_cd_categoria, 0))
         XLF_MESESDEPRECIADO = Val(FunNulo(XLO_PATRIMONIOS!patr_nr_QtdMeses))
         XLF_MESESTOTAL = XLO_PATRIMONIOS!patr_nr_MesesDep
         XLF_VALDEPRECIADO = IIf(Not IsNull(XLO_PATRIMONIOS!patr_vl_ValDepreciado), XLO_PATRIMONIOS!patr_vl_ValDepreciado, 0)
@@ -1284,33 +1316,45 @@ Private Sub CmdConfirmaDEP_Click()
         XLI_TIPO_CALC_DEPR = IIf(Not IsNull(XLO_PATRIMONIOS!patr_tx_Taxa_Ou_Mensal), XLO_PATRIMONIOS!patr_tx_Taxa_Ou_Mensal, 0)
         XLI_CONTADESPESA = 0
         XLI_CONTAATIVO = 0
-
-        'Verifica se a data da compra do bem está dentro do período a depreciar
+        
+        '
+        ' - Verifica se a data da compra do bem está dentro do período a depreciar
+        ' ---------------------------------------------------------------------
         If CLng(Format(XLO_PATRIMONIOS!patr_dt_compra, "yyyyMM")) <= CLng(Format(dtpMesAno.Value, "yyyyMM")) Then
 
-            'Rotina para checar existência do Plano de contas nos níveis superiores
-            'para que no momento da contabilização dê tudo certo.
+            '
+            ' - Rotina para checar existência do Plano de contas nos níveis superiores
+            '   para que no momento da contabilização dê tudo certo.
+            ' -----------------------------------------------------------------
             XLT_ACHOU = "N"
             XLT_SQL = "SELECT * FROM ConsPATComboCategoria " & _
-                        "WHERE capa_cd_categoria = " & XLT_CODCATEGORIA & " AND empr_cd_empresa = " & Str(PCodEmpresa)
+                      "WHERE capa_cd_categoria = " & XLT_CODCATEGORIA & " AND empr_cd_empresa = " & Str(PCodEmpresa)
+                        
             SubQOpenRecordset XLO_CONTAS, XLT_SQL, Estatico
+            
             XLT_CATEGORIA = XLO_CONTAS!capa_tx_descricao
             XLT_MASCARA = XLO_CONTAS!capa_cd_Estruturado
+            
             If Not IsNull(XLO_CONTAS!plco_cd_conta) And _
                Not IsNull(XLO_CONTAS!plco_cd_contaAtivo) Then
                 XLT_ACHOU = "S"
                 XLI_CONTADESPESA = XLO_CONTAS!plco_cd_conta
                 XLI_CONTAATIVO = XLO_CONTAS!plco_cd_contaAtivo
             End If
+            
             If XLT_ACHOU = "N" Then
+            
                 For XLI_X = Len(XLT_MASCARA) To 1 Step -1
                     XLT_CARACTER = Mid(XLT_MASCARA, XLI_X, 1)
+                    
                     If XLT_CARACTER = "." Then
                         XLT_BUSCA = Left(XLT_MASCARA, XLI_X)
                         XLT_SQL = "SELECT * FROM ConsPATComboCategoria " & _
                                     "WHERE LEFT(capa_cd_Estruturado, " & Len(XLT_BUSCA) & ") = '" & XLT_BUSCA & "'" & _
                                     "  AND empr_cd_empresa = " & Str(PCodEmpresa) & " ORDER BY capa_cd_Estruturado"
+                                    
                         SubQOpenRecordset XLO_CONTAS, XLT_SQL, Estatico
+                        
                         If Not XLO_CONTAS.EOF And _
                            Not IsNull(XLO_CONTAS!plco_cd_conta) And _
                            Not IsNull(XLO_CONTAS!plco_cd_contaAtivo) Then
@@ -1319,9 +1363,13 @@ Private Sub CmdConfirmaDEP_Click()
                             XLI_CONTAATIVO = XLO_CONTAS!plco_cd_contaAtivo
                             XLT_ACHOU = "S"
                             Exit For
+                            
                         End If
+                        
                     End If
+                    
                 Next
+                
             End If
 
 '            XLT_SQL = "SELECT * FROM Patrimonios WHERE patr_cd_patrimonio =" & XLT_PATRIMONIO
@@ -1335,7 +1383,9 @@ Private Sub CmdConfirmaDEP_Click()
             XLD_ULTIMADEPRECIACAO = CDate(XLO_PATRIMONIOS!patr_dt_compra)
             
             XLT_SQL = "SELECT '01/' + CONVERT(VARCHAR, MAX(depr_cd_Mes)) + '/' + CONVERT(VARCHAR, MAX(depr_cd_Ano)) UltimaDepreciacao FROM Depreciacao WHERE patr_cd_Patrimonio = '" & XLT_PATRIMONIO & "'"
+            
             SubQOpenRecordset XLO_DEPRECIACAO, XLT_SQL, Estatico
+            
             If Not XLO_DEPRECIACAO And Not IsNull(XLO_DEPRECIACAO!UltimaDepreciacao) Then
                 XLD_ULTIMADEPRECIACAO = XLO_DEPRECIACAO!UltimaDepreciacao
             End If
@@ -1351,11 +1401,15 @@ Private Sub CmdConfirmaDEP_Click()
                         MsgBox "O Centro de Custo de Patrimônio deve ser definido para realizar a depreciação deste Bem Patrimonial (" & XLT_PATRIMONIO & ").", vbCritical + vbOKOnly, "ATENÇÃO"
                     Else
                         
-                        'Valor diário a depreciar
-                        XLD_DEPRECIACAODIARIA = XLI_VALORCOMPRA / DateDiff("D", CDate(XLO_PATRIMONIOS!patr_dt_compra), DateAdd("M", XLF_MESESTOTAL, CDate(XLO_PATRIMONIOS!patr_dt_compra)))
-                        
                         'Quantidade de dias no mês
                         XLI_QTDDIASMES = Day(DateSerial(Year(dtpMesAno.Value), Month(dtpMesAno.Value) + 1, 1) - 1)
+                        
+                        'Valor diário a depreciar
+                        If XLF_MESESTOTAL > 0 Then
+                            XLD_DEPRECIACAODIARIA = XLI_VALORCOMPRA / DateDiff("D", CDate(XLO_PATRIMONIOS!patr_dt_compra), DateAdd("M", XLF_MESESTOTAL, CDate(XLO_PATRIMONIOS!patr_dt_compra)))
+                        Else
+                            XLD_DEPRECIACAODIARIA = XLI_VALORCOMPRA * (XLV_TAXA / 100) / XLI_QTDDIASMES
+                        End If
                         
                         If XLI_TIPO_CALC_DEPR = 0 Then 'Cálculo da depreciação pelo número de meses
 
@@ -1371,7 +1425,7 @@ Private Sub CmdConfirmaDEP_Click()
                             End If
 
                         Else 'Cálculo da depreciação através da Taxa
-                            XLF_VALDEPRECIACAONOMES = (XLI_VALORCOMPRA) * (XLV_TAXA / 100)
+                            XLF_VALDEPRECIACAONOMES = XLI_VALORCOMPRA * (XLV_TAXA / 100)
                             XLF_PERCENTPATR = (((XLF_VALDEPRECIADO + XLF_VALDEPRECIACAONOMES)) / XLI_VALORCOMPRA) * 100
                             If XLF_PERCENTPATR > 100 Then
                                 XLF_VALDEPRECIACAONOMES = XLI_VALORCOMPRA - XLF_VALDEPRECIADO
@@ -1394,6 +1448,7 @@ Private Sub CmdConfirmaDEP_Click()
                         End If
 
                         If XLF_VALDEPRECIAR >= (XLF_VALDEPRECIADO + XLF_VALDEPRECIACAONOMES) Then
+                        
                              'Gravar tabela de depreciação
                              XLT_SQL = "INSERT INTO Depreciacao (" & _
                                             "patr_cd_patrimonio, " & _
@@ -1415,6 +1470,7 @@ Private Sub CmdConfirmaDEP_Click()
                                             XLT_PCR & "', " & _
                                             CStr(XLI_CONTADESPESA) & ", " & _
                                             CStr(XLI_CONTAATIVO) & ")"
+                                            
                             Conexao.Execute XLT_SQL
                             
                             If XLF_VALDEPRECIAR = (XLF_VALDEPRECIADO + XLF_VALDEPRECIACAONOMES) Then
@@ -1429,12 +1485,15 @@ Private Sub CmdConfirmaDEP_Click()
                                 "patr_tx_depreciado = '" & XLT_FINAL & "', patr_pt_PercentDepr= " & funTransfVirgPontoDouble(XLF_PERCENTPATR) & _
                                 "WHERE patr_cd_patrimonio = '" & XLT_PATRIMONIO & "' AND " & _
                                 "empr_cd_empresa = " & CStr(PCodEmpresa)
+                                
                           Conexao.Execute XLT_SQL
+                          
                        Else
                              XLT_SQL = "UPDATE Patrimonios SET " & _
                                 "patr_tx_depreciado = 'S' " & _
                                 "WHERE patr_cd_patrimonio = '" & XLT_PATRIMONIO & "' AND " & _
                                 "empr_cd_empresa = " & CStr(PCodEmpresa)
+                                
                           Conexao.Execute XLT_SQL
                           
                        End If
@@ -1455,10 +1514,13 @@ Private Sub CmdConfirmaDEP_Click()
 '                                    "empr_cd_empresa = " & CStr(PCodEmpresa)
 '                              Conexao.Execute XLT_SQL
                     End If
+                    
                 End If
+                
             End If
 
         Else
+        
             If XLB_PRIMEIRAVEZ = False Then
                 'Linha de código inserida em: 05/09/08 - Patrícia
                 MsgBox "O patrimônio " & XLO_PATRIMONIOS!patr_cd_Patrimonio & "  não pode ser depreciado, pois o período da compra é posterior a data a depreciar.", vbInformation, "ATENÇÃO"
@@ -1466,9 +1528,13 @@ Private Sub CmdConfirmaDEP_Click()
                 If MsgBox("Deseja ignorar essa mensagem para as próximas ocorrências ?", vbInformation + vbYesNo, "Informação") <> vbNo Then
                     XLB_PRIMEIRAVEZ = True
                 End If
+                
             End If
+            
         End If
+        
         XLO_PATRIMONIOS.MoveNext
+        
     Loop
     
     'Pegar o número do Lote e Lancamento para cadastrar no mesmo lote do dia
@@ -1486,6 +1552,7 @@ Private Sub CmdConfirmaDEP_Click()
                     " AND lanc_tx_origem = 'PD' AND " & _
                     "empr_cd_empresa = " & PCodEmpresa & _
              " ORDER BY lanc_nr_lote DESC, lanc_cd_lanc DESC"
+             
     SubQOpenRecordset XLO_CHECAGEM, XLT_SQL, Estatico
 
     If XLO_CHECAGEM.EOF Then
@@ -1495,13 +1562,16 @@ Private Sub CmdConfirmaDEP_Click()
         XLI_LOTE = XLO_CHECAGEM!lanc_nr_lote
         XLI_LANCAMENTO = XLO_CHECAGEM!lanc_cd_lanc
     End If
+    
     XLO_CHECAGEM.Close
+    
     'Gravação dos registros de depreciação na tabela de Lançamentos da contabilidade
     XLT_SQL = "SELECT * FROM ConsPATDepreciacao " & _
               "WHERE depr_cd_ano = " & Format(dtpMesAno.Value, "yyyy") & " AND " & _
                     "depr_cd_mes = " & Format(dtpMesAno.Value, "MM") & " AND " & _
                     "empr_cd_empresa = " & PCodEmpresa & _
              " ORDER BY depr_tx_categoria"
+             
     SubQOpenRecordset XLO_CHECAGEM, XLT_SQL, Estatico
     
     XGT_SQL = "SELECT patr_cd_Patrimonio, plco_cd_ContaReceitaDiferida, plco_cd_ContaReceitaConvenio, patr_tx_NotaFiscal, patr_dt_compra, focl_tx_RazaoSocial " & _
@@ -1541,7 +1611,7 @@ Private Sub CmdConfirmaDEP_Click()
                         XLI_LANCAMENTO & "," & _
                         PCodEmpresa & ",'" & _
                         XLO_CHECAGEM!plco_cd_ContaDespesa & "'," & _
-                        XLO_CHECAGEM!cere_cd_Pcr & ", '" & _
+                        XLO_CHECAGEM!cere_cd_pcr & ", '" & _
                         XLO_CHECAGEM!plco_cd_contaAtivo & "', " & _
                         "Null" & ", " & _
                         FunTrataFloat(XLO_CHECAGEM!Depreciacao) & ", '" & _
@@ -1550,6 +1620,7 @@ Private Sub CmdConfirmaDEP_Click()
                          XLO_CHECAGEM!patr_cd_Patrimonio & "'" & _
                         ")"
                         'Alteração em 05/09/08 - Patrícia.Linha de código anterior: XLT_PATRIMONIO & "')" - Linha de código atual:XLO_CHECAGEM!patr_cd_Patrimonio & "'"
+        
         Conexao.Execute XLT_SQL
         
         'Cássio Medeiros 20/10/2016
@@ -1591,7 +1662,7 @@ Private Sub CmdConfirmaDEP_Click()
                                     XLO_CATEGORIA!plco_cd_ContaReceitaDiferida & "'," & _
                                     "Null" & ", '" & _
                                     XLO_CATEGORIA!plco_cd_ContaReceitaConvenio & "', '" & _
-                                    XLO_CHECAGEM!cere_cd_Pcr & "', " & _
+                                    XLO_CHECAGEM!cere_cd_pcr & "', " & _
                                     FunTrataFloat(XLO_CHECAGEM!Depreciacao) & ", '" & _
                                     XLT_HISTORICO & "', '" & _
                                     "PD" & "','" & _
@@ -1614,9 +1685,15 @@ Private Sub CmdConfirmaDEP_Click()
         
         XLO_CHECAGEM.MoveNext
     Loop
+    
+    '
+    ' - Encerra o bloco de transação
+    ' -------------------------------------------------------------------------
     Conexao.CommitTrans
-    MsgBox "Depreciação realizada com sucesso!", vbInformation, "ATENÇÃO"
+    
     Me.MousePointer = vbDefault
+    
+    MsgBox "Depreciação realizada com sucesso!", vbInformation, "ATENÇÃO"
     Call CmdDesisteDEP_Click
     
     Exit Sub
@@ -1650,12 +1727,12 @@ Private Sub CmdConfirmar_Click()
   Else
     XLO_CODIGO.Close
     Conexao.Execute "UPDATE Patrimonios SET patr_cd_Patrimonio='" & MskCodNovo.Text & "'" & _
-                    " WHERE patr_cd_Patrimonio ='" & Adodc1.Recordset!patr_cd_Patrimonio & "'" & _
+                    " WHERE patr_cd_Patrimonio ='" & adodc1.Recordset!patr_cd_Patrimonio & "'" & _
                     " AND empr_cd_empresa = " & PCodEmpresa & ""
   End If
   
   Conexao.CommitTrans
-  Adodc1.Recordset.Requery adCmdText
+  adodc1.Recordset.Requery adCmdText
   
   Call CmdRetornar_Click
 End Sub
@@ -1697,10 +1774,10 @@ Private Sub cmdExcluirAnexo_Click()
     Me.MousePointer = vbHourglass
     
     Conexao.BeginTrans
-    Conexao.Execute "UPDATE Patrimonios SET patr_im_Anexo = NULL WHERE patr_cd_patrimonio = '" & Adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
+    Conexao.Execute "UPDATE Patrimonios SET patr_im_Anexo = NULL WHERE patr_cd_patrimonio = '" & adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
     Conexao.CommitTrans
 
-    subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
+    subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
 
     TDBGrid1.SetFocus
     TelaCadPatrimonio.MousePointer = vbDefault
@@ -1777,7 +1854,7 @@ Private Sub cmdExport_Click()
           
     Screen.MousePointer = vbDefault
     
-    MsgBox "Total exportado: " & Adodc1.Recordset.RecordCount & " registros", vbInformation, "Informação"
+    MsgBox "Total exportado: " & adodc1.Recordset.RecordCount & " registros", vbInformation, "Informação"
 End Sub
 
 Private Sub CmdPreventiva_Click()
@@ -1785,8 +1862,8 @@ Private Sub CmdPreventiva_Click()
   If Not FunVerifica_Permissao("TelaMovPrevPatrimonio", 1) Then Exit Sub
   
   XOrigem = "TelaCadPatrimonio"
-  xChave = Adodc1.Recordset.Fields("patr_cd_patrimonio")
-  XGT_CODIGO = Adodc1.Recordset.Fields("patr_cd_patrimonio")
+  xChave = adodc1.Recordset.Fields("patr_cd_patrimonio")
+  XGT_CODIGO = adodc1.Recordset.Fields("patr_cd_patrimonio")
   TelaMovPrevPatrimonio.Show
   
 End Sub
@@ -1804,14 +1881,14 @@ Private Sub CmdRemoverFiltro_Click()
     
     If Filtrou = True Then
         XLI_FIL = ContFil
-        subContaReg Adodc1
-        subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
+        subContaReg adodc1
+        subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
         ContFil = XLI_FIL
     End If
 
     SubHabilitaBotoes
     
-    If FunTabelaVazia(Adodc1) Then
+    If FunTabelaVazia(adodc1) Then
        CmdAlterar.Enabled = False
        CmdExcluir.Enabled = False
        CmdOrdem.Enabled = False
@@ -1833,13 +1910,13 @@ Private Sub CmdAlterar_Click()
     
     TelaCadPatrimonio.MousePointer = vbHourglass
     XInserir = "A"
-    Chave = Adodc1.Recordset.Fields("patr_cd_patrimonio")
+    Chave = adodc1.Recordset.Fields("patr_cd_patrimonio")
     SubDesabilitaBotoes
     FrmCadPatrimonio.Show 1
-    subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
+    subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
     SubHabilitaBotoes
     cboLocalizar.BoundText = Chave
-    If Not IsNull(cboLocalizar.SelectedItem) Then Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+    If Not IsNull(cboLocalizar.SelectedItem) Then adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
     TelaCadPatrimonio.MousePointer = vbDefault
     
 Exit Sub
@@ -1911,7 +1988,7 @@ Private Sub CmdExcluir_Click()
     SubDesabilitaBotoes
     
     XLT_SQL = "SELECT * FROM Lancamentos WHERE " & _
-      " lanc_cd_Patrimonio = '" & Adodc1.Recordset!patr_cd_Patrimonio & "'" & _
+      " lanc_cd_Patrimonio = '" & adodc1.Recordset!patr_cd_Patrimonio & "'" & _
       " AND (lanc_tx_Origem='PD' OR lanc_tx_Origem='PT' OR lanc_tx_Origem='PS')"
       
     SubQOpenRecordset XLO_VERIFICACAO, XLT_SQL, Estatico
@@ -1930,14 +2007,14 @@ Private Sub CmdExcluir_Click()
     Me.MousePointer = vbHourglass
     
     Conexao.BeginTrans
-    Conexao.Execute "DELETE FROM Patrimonios WHERE patr_cd_patrimonio = '" & Adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
+    Conexao.Execute "DELETE FROM Patrimonios WHERE patr_cd_patrimonio = '" & adodc1.Recordset.Fields("patr_cd_patrimonio") & "'"
     Conexao.CommitTrans
 
     XLI_BOOKMARK = TDBGrid1.bookmark
     FRM_QUANTID = funOperacaoQuantid("-")
-    subrecarregadadosNV Adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
-    If Not Adodc1.Recordset.EOF Then
-      If XLI_BOOKMARK <= Adodc1.Recordset.RecordCount Then
+    subrecarregadadosNV adodc1, "", FRM_ORDEM, "", FRM_FILTROATUAL
+    If Not adodc1.Recordset.EOF Then
+      If XLI_BOOKMARK <= adodc1.Recordset.RecordCount Then
         TDBGrid1.bookmark = XLI_BOOKMARK
       Else
         TDBGrid1.bookmark = XLI_BOOKMARK - 1
@@ -1972,7 +2049,7 @@ Private Sub CmdInserir_Click()
     FrmCadPatrimonio.Show 1
     
     If xChave <> -1 Then
-      subrecarregadadosNV Adodc1, FRM_ORDEM, "patr_cd_patrimonio", "patr_cd_patrimonio", FRM_FILTROATUAL
+      subrecarregadadosNV adodc1, FRM_ORDEM, "patr_cd_patrimonio", "patr_cd_patrimonio", FRM_FILTROATUAL
       
       For XLI_CONT = 1 To FrmCadPatrimonio.QuantidadeInserida
         FRM_QUANTID = funOperacaoQuantid("+")
@@ -1982,7 +2059,7 @@ Private Sub CmdInserir_Click()
         
       cboLocalizar.BoundText = Chave
       If Not IsNull(cboLocalizar.SelectedItem) Then
-        Adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
+        adodc1.Recordset.bookmark = cboLocalizar.SelectedItem
       End If
     End If
     SubHabilitaBotoes
@@ -2082,7 +2159,7 @@ Private Sub Form_Load()
         
     'XGT_SQL = "SELECT *,(select cere_tx_descricao from centroResultados where cere_cd_pcr = p1.cere_cd_pcr) as cere_tx_descricao, (SELECT focl_tx_Fantasia FROM FornClientes WHERE focl_cd_FornCli = p1.focl_cd_FornCli) as focl_tx_fantasia FROM patrimonios p1 WHERE empr_cd_empresa = " & PCodEmpresa
     XGT_SQL = "SELECT * FROM conspatpatrimonio WHERE empr_cd_empresa = " & PCodEmpresa
-    subCarregaDadosNV Adodc1, "Patrimonios", "patr_cd_patrimonio", _
+    subCarregaDadosNV adodc1, "Patrimonios", "patr_cd_patrimonio", _
                         "patr_cd_patrimonio patr_tx_descricao", _
                         XGT_SQL
                         
@@ -2106,7 +2183,7 @@ End Sub
 
 Private Sub TDBGrid1_DblClick()
    
-   If Adodc1.Recordset.RecordCount <> 0 Then
+   If adodc1.Recordset.RecordCount <> 0 Then
         CmdAlterar_Click
     End If
     
@@ -2118,13 +2195,13 @@ Private Sub TDBGrid1_MouseUp(Button As Integer, Shift As Integer, x As Single, y
   If Button = 2 And CmdInserir.Caption = "&Inserir" Then  'Verifica se o botão da direita foi pressionado
         Set Formulario = TelaCadPatrimonio
         subTelaValoresGlobais "P"
-        FunExecutaFiltro Adodc1, Formulario, x
+        FunExecutaFiltro adodc1, Formulario, x
         subTelaValoresGlobais "G"
     End If
     
     SubHabilitaBotoes
     
-    If FunTabelaVazia(Adodc1) = True Then
+    If FunTabelaVazia(adodc1) = True Then
        CmdAlterar.Enabled = False
        CmdExcluir.Enabled = False
        CmdOrdem.Enabled = False
@@ -2147,7 +2224,7 @@ End Sub
 Private Sub TDBGrid1_RowColChange(LastRow As Variant, ByVal LastCol As Integer)
     
     If Not (TDBGrid1.EOF) Then
-        If Adodc1.Recordset.Fields("patr_tx_Deprecia") = "S" Then
+        If adodc1.Recordset.Fields("patr_tx_Deprecia") = "S" Then
             CmdDepreciacao.Enabled = True
         Else
             CmdDepreciacao.Enabled = False

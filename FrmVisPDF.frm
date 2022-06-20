@@ -18,6 +18,10 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+Public AcroPDF1 As AcroPDF
+
+
+
 Private Sub Form_Load()
  
  BorderStyle = FixedSingle
