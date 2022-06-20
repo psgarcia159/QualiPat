@@ -56,22 +56,36 @@ GO
 
 -- Definição do(s) path(s) dos scripts a serem executados
 ------------------------------------------------------------
-:setvar path "C:\MeusProjetos\ProjetosUnion\ProjetoQualidados\QualiPro_SQLs"
+:setvar path "C:\MeusProjetos\ProjetosUnion\ProjetoQualidados\QualiPro_RepositorioGit\QualiPat\Scripts"
+
+-- Procedure para extrair dados de Patrimonio e Depreciação (versão APAE)
+-------------------------------------------------------------------------------
+PRINT 'Procedure-sp_sel_patrimonios.sql'
+:r	$(path)\Procedure-sp_sel_patrimonios.sql
+
+-- Procedure para extrair dados de Patrimonio e Depreciação por categoria
+-------------------------------------------------------------------------------
+PRINT 'Procedure-sp_sel_patrimoniosDepreciacao.sql'
+:r	$(path)\Procedure-sp_sel_patrimoniosDepreciacao.sql
 
 -- Procedure para restaurar depreciação histórica (mês a mês)
 -------------------------------------------------------------------------------
+PRINT 'Procedure-sp_upd_RestauraDepreciacao.sql'
 :r	$(path)\Procedure-sp_upd_RestauraDepreciacao.sql
 
 -- Job para truncar dbo.Depreciacao e remover lançamentos a reprocessar
 -------------------------------------------------------------------------------
+PRINT 'Job-reset_depreciacao_lancamentos.sql'
 :r	$(path)\Job-reset_depreciacao_lancamentos.sql
 
 -- Job para corrigir os valores depreciados em dbo.Patrimonios(saldo em 31/12/2021)
 -------------------------------------------------------------------------------
+PRINT 'Job-update_valor_depreciado_geral.sql'
 :r	$(path)\Job-update_valor_depreciado_geral.sql
 
 -- Job para executar a procedure dbo.sp_upd_RestauraDepreciacao
 -------------------------------------------------------------------------------
+PRINT 'Job-restaura_depreciacao_historico.sql'
 :r	$(path)\Job-restaura_depreciacao_historico.sql
 
 --
